@@ -155,4 +155,6 @@ print(info.get("marketCap"))
 print(info.get("dividendYield"))
 print(info.get("sector"))
 print(info.get("industry"))
+print(info.get("currency"))                    # "USD", "EUR"... needed to format prices
+print(info.get("regularMarketPreviousClose"))  # reference price for the day's change
 ```
