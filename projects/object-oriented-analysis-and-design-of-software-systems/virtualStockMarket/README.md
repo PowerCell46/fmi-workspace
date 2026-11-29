@@ -35,4 +35,4 @@ cd frontend && npm install && npm run dev
 - `frontend/`: Vite, React, TypeScript, plain CSS. `src/api` holds the typed API layer, `src/contexts` the auth and market (simulated feed) state.
 - `server/`: Express, TypeScript, run with `tsx`. Data is committed in `server/data/`, generated once by `server/scripts/generate-data.ts` (`npm run generate`). Timestamps are stored as offsets and resolved at request time, so "Today" and "Yesterday" stay accurate. See `server/README.md` for the endpoints.
 - `compose.yaml` runs the demo for local use (the Vite dev server and the mock API); it is not a production setup. `compose.override.yaml` exposes the ports, bound to `127.0.0.1`.
-- `files/` and `PLAN.md`: the design briefs and the build decisions.
+- `PLAN.md`: the build decisions.

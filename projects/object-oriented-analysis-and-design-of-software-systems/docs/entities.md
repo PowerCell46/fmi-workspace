@@ -33,7 +33,7 @@ class Portfolio {
 
 	private List<Dividend> paidDividends; // ! При получаване на дивидент, трябва да се инкрементира подходящия currencyAmount
 
-	public BigDecimal getTotalAmount() {
+	public BigDecimal getTotalAmount() { // TODO: It's not that simple, because you also have to calculate the current price of the AssetHoldings
 		return currencyAmounts
 			.stream()
 			.map(currencyAmount -> {
@@ -46,8 +46,9 @@ class Portfolio {
 
 ---
 ### PortfolioValuePoint
-Necessary to have a history of how the portfolio of the user has moved through time
-unique constraint and index on (portfolio, recordedAt); recorded every hour
+Necessary to have a history of how the portfolio of the user has moved through time (the chart in the MyPortfolio view)
+unique constraint and index on (portfolio, recordedAt); 
+Recorded every hour
 
 ```java
 class PortfolioValuePoint {

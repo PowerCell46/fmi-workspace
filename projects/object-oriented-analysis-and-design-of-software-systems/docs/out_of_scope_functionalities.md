@@ -44,3 +44,7 @@ class Language {
 	private String name;
 }
 ```
+
+- search asset by ticker
+
+- trending stocks
