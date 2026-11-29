@@ -1,0 +1,19 @@
+.sign-in-scene-eyebrow {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: var(--indigo-eyebrow);
+}
+
+.sign-in-scene-heading {
+    margin-bottom: 2.5rem;
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+@media (max-width: 600px) {
+    .sign-in-scene-heading {
+        margin-bottom: 1.5rem;
+    }
+}

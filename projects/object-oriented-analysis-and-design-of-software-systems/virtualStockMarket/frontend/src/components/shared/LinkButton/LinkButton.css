@@ -1,0 +1,32 @@
+.link-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--r-ctl);
+}
+
+.link-button[data-variant='primary'] {
+    color: var(--on-btn);
+    background: var(--btn);
+}
+
+.link-button[data-variant='primary']:hover {
+    background: var(--btn-hover);
+}
+
+.link-button[data-variant='secondary'] {
+    border-color: var(--line-hover);
+}
+
+.link-button[data-variant='secondary']:hover {
+    background: var(--panel);
+    border-color: var(--text-3);
+}

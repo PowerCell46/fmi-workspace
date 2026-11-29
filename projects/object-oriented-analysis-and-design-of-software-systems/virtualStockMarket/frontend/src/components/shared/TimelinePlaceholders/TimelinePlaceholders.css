@@ -1,0 +1,11 @@
+.timeline-placeholders {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.timeline-placeholders-item {
+    min-height: 4.25rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-box);
+}

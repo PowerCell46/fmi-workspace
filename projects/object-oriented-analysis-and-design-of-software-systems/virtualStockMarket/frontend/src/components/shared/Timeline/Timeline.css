@@ -1,0 +1,133 @@
+.timeline {
+    position: relative;
+    margin-left: -6rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: calc(3.5rem + 0.75rem + 0.5rem - 0.5px);
+    width: 1px;
+    background: var(--line);
+}
+
+.timeline-day {
+    padding: 1.5rem 0 0.75rem 6rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-3);
+}
+
+.timeline-day[data-first='true'] {
+    padding-top: 0;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 3.5rem 1rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-day[data-fresh='true'],
+.timeline-item[data-fresh='true'] {
+    animation: rise 450ms var(--ease-out) both;
+}
+
+.timeline-time {
+    font-size: 0.8125rem;
+    text-align: right;
+    color: var(--text-3);
+}
+
+.timeline-node {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--bg);
+    border: 1px solid var(--text-3);
+    transform: rotate(45deg);
+}
+
+.timeline-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-width: 0;
+    padding: 0.875rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-box);
+}
+
+.timeline-card-main {
+    min-width: 0;
+}
+
+.timeline-card-title {
+    line-height: 1.4;
+}
+
+.timeline-card-verb {
+    color: var(--text-2);
+}
+
+.timeline-card-ticker {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.timeline-card-detail {
+    margin-top: 0.125rem;
+    font-size: 0.875rem;
+    color: var(--text-3);
+}
+
+.timeline-card-side {
+    flex: none;
+    text-align: right;
+}
+
+.timeline-card-amount {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.timeline-card-currency {
+    font-size: 0.75rem;
+    color: var(--text-3);
+}
+
+@media (max-width: 999px) {
+    .timeline {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .timeline::before {
+        left: calc(2.75rem + 0.5rem + 0.5rem - 0.5px);
+    }
+
+    .timeline-day {
+        padding-left: calc(2.75rem + 0.5rem + 1rem + 0.5rem);
+    }
+
+    .timeline-item {
+        grid-template-columns: 2.75rem 1rem minmax(0, 1fr);
+        column-gap: 0.5rem;
+    }
+
+    .timeline-card {
+        gap: 1rem;
+        padding: 0.75rem 1rem;
+    }
+}

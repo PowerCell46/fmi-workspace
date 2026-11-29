@@ -6,6 +6,7 @@ request format:
 ```json
 {
     username: "String",
+    email: "String",
     password: "String"
 }
 ```

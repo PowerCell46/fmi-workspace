@@ -1,0 +1,10 @@
+.history-section-more {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.history-section-error {
+    font-size: 0.875rem;
+    color: var(--loss);
+}

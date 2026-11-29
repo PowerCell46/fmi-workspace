@@ -1,0 +1,29 @@
+.register-scene-eyebrow {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: var(--indigo-eyebrow);
+}
+
+.register-scene-sub {
+    max-width: 24rem;
+    margin-bottom: 2.5rem;
+    color: var(--indigo-sub);
+}
+
+.register-scene-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding-top: 1.5rem;
+    font-size: 0.9375rem;
+    border-top: 1px solid var(--line-indigo);
+}
+
+.register-scene-step {
+    display: flex;
+    gap: 0.875rem;
+}
+
+.register-scene-step-number {
+    color: var(--indigo-step);
+}

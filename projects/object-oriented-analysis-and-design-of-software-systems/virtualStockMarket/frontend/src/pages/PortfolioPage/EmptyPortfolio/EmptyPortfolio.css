@@ -1,0 +1,15 @@
+.empty-portfolio {
+    max-width: 34rem;
+    padding: 3rem 0;
+}
+
+.empty-portfolio-heading {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.empty-portfolio-text {
+    margin-bottom: 1.5rem;
+    color: var(--text-2);
+}

@@ -1,0 +1,76 @@
+.portfolio-page {
+    max-width: 92rem;
+    margin: 0 auto;
+    padding: 6.25rem 2rem 7rem;
+}
+
+.portfolio-page-top,
+.portfolio-page-bottom {
+    display: grid;
+    grid-template-columns: 23rem minmax(0, 1fr);
+    gap: 2rem;
+}
+
+.portfolio-page-top {
+    align-items: stretch;
+    margin-bottom: 3.5rem;
+}
+
+.portfolio-page-bottom {
+    align-items: start;
+}
+
+.portfolio-page-list {
+    align-self: stretch;
+}
+
+.portfolio-page-detail {
+    min-width: 0;
+}
+
+.portfolio-page-back {
+    display: none;
+}
+
+.portfolio-page-placeholder {
+    min-height: 24rem;
+    background: var(--panel);
+    border-radius: var(--r-box);
+}
+
+.portfolio-page-message {
+    color: var(--text-3);
+}
+
+@media (max-width: 1180px) {
+    .portfolio-page-top {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .portfolio-page {
+        padding: 6.25rem 1rem 5rem;
+    }
+
+    .portfolio-page-bottom {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portfolio-page-detail {
+        display: none;
+    }
+
+    .portfolio-page-back {
+        display: block;
+    }
+
+    .portfolio-page[data-detail-open='true'] .portfolio-page-detail {
+        display: block;
+    }
+
+    .portfolio-page[data-detail-open='true'] .portfolio-page-top,
+    .portfolio-page[data-detail-open='true'] .portfolio-page-list {
+        display: none;
+    }
+}

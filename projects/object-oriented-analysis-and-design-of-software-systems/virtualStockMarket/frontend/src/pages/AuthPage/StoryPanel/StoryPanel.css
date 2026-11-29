@@ -1,0 +1,33 @@
+.story-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem 4rem;
+    background: var(--indigo);
+}
+
+.story-panel-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.story-panel-scenes {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    max-width: 34rem;
+    padding: 3rem 0;
+}
+
+@media (max-width: 860px) {
+    .story-panel {
+        padding: 1.75rem 1.5rem 0;
+    }
+
+    .story-panel-scenes {
+        padding: 2rem 0 0.5rem;
+    }
+}

@@ -1,0 +1,38 @@
+.auth-form {
+    width: 100%;
+    max-width: 24rem;
+}
+
+.auth-form-heading {
+    margin-bottom: 2rem;
+    animation: rise 500ms var(--ease-out);
+}
+
+.auth-form-title {
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+}
+
+.auth-form-sub {
+    max-width: 26rem;
+    color: var(--text-2);
+}
+
+.auth-form-error {
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--loss);
+}
+
+.auth-form-submit-label {
+    animation: rise 350ms var(--ease-out);
+}
+
+.auth-form-switch {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--text-2);
+}

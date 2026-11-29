@@ -23,11 +23,13 @@ class Portfolio {
 
     private UUID id;
 
-	private List<Transaction> transactions; // ! При транзакция, трябва да се инкрементира/декрементира подходящия currencyAmount
+	private List<Transaction> transactions; // ! При транзакция, трябва да се инкрементира/декрементира подходящия currencyAmount, както и подходящия assetHolding
 
 	private List<CurrencyAmount> currencyAmounts;
 
-	private Currency defaultCurrency; // EUR
+	private Currency defaultCurrency; // EUR/USD
+
+	private List<AssetHolding> assetHoldings;
 
 	private List<Dividend> paidDividends; // ! При получаване на дивидент, трябва да се инкрементира подходящия currencyAmount
 
@@ -39,6 +41,42 @@ class Portfolio {
 			})
 			.sum(); // not sure if we had such operation in Java
 	}
+}
+```
+
+---
+### PortfolioValuePoint
+Necessary to have a history of how the portfolio of the user has moved through time
+unique constraint and index on (portfolio, recordedAt); recorded every hour
+
+```java
+class PortfolioValuePoint {
+
+	private UUID id;
+
+	private Instant recordedAt; // TODO: can be renamed
+
+	private Portfolio portfolio;
+
+	private BigDecimal totalAmount;
+
+	private BigDecimal depositedAmount;
+
+	private Currency currency;
+}
+```
+
+---
+### AssetHolding
+
+```java
+class AssetHolding {
+
+	private UUID id;
+
+	private Asset asset;
+
+	private BigDecimal amount;
 }
 ```
 

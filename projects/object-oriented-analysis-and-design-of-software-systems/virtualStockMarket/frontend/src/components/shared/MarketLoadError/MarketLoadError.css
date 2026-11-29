@@ -1,0 +1,5 @@
+.market-load-error {
+    padding: 1rem 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--text-2);
+}

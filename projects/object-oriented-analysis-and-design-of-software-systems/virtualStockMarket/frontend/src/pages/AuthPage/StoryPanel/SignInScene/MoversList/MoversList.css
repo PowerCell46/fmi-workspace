@@ -1,0 +1,28 @@
+.movers-list {
+    border-top: 1px solid var(--line-indigo);
+}
+
+.movers-list-row {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) 5rem;
+    align-items: baseline;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line-indigo);
+}
+
+.movers-list-ticker {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.movers-list-name {
+    overflow: hidden;
+    font-size: 0.8125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--indigo-name);
+}
+
+.movers-list-change {
+    text-align: right;
+}

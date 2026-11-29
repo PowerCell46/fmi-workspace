@@ -1,0 +1,16 @@
+.text-link-button {
+    padding: 0;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.text-link-button:hover {
+    text-decoration-color: var(--text);
+}

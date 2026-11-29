@@ -1,0 +1,26 @@
+.load-more-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 3rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: var(--r-box);
+}
+
+.load-more-button:hover:not(:disabled) {
+    background: var(--panel);
+    border-color: var(--line-hover);
+}
+
+.load-more-button:disabled {
+    cursor: progress;
+}
+
+.load-more-button-label {
+    animation: rise 350ms var(--ease-out);
+}

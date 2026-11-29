@@ -1,0 +1,7 @@
+.live-price[data-direction='up'] {
+    animation: flash-up 1100ms ease;
+}
+
+.live-price[data-direction='down'] {
+    animation: flash-down 1100ms ease;
+}

@@ -1,0 +1,50 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--r-ctl);
+}
+
+.button[data-large='true'] {
+    min-height: 3rem;
+}
+
+.button[data-block='true'] {
+    display: flex;
+    width: 100%;
+}
+
+.button[data-variant='primary'] {
+    color: var(--on-btn);
+    background: var(--btn);
+}
+
+.button[data-variant='primary']:hover:not(:disabled) {
+    background: var(--btn-hover);
+}
+
+.button[data-variant='secondary'] {
+    border-color: var(--line-hover);
+}
+
+.button[data-variant='secondary']:hover:not(:disabled) {
+    background: var(--panel);
+    border-color: var(--text-3);
+}
+
+.button:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+.button[aria-busy='true'] {
+    cursor: progress;
+}

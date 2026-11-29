@@ -1,0 +1,43 @@
+.value-chart-card {
+    min-width: 0;
+    padding: 0.75rem 0.75rem 0.25rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-box);
+}
+
+.value-chart-card-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0 0.25rem 0.75rem;
+}
+
+.value-chart-card-legend {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.8125rem;
+    color: var(--text-2);
+}
+
+.value-chart-card-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.value-chart-card-swatch {
+    display: inline-block;
+    width: 1.125rem;
+    height: 0;
+}
+
+.value-chart-card-swatch[data-kind='value'] {
+    border-top: 2px solid var(--accent);
+}
+
+.value-chart-card-swatch[data-kind='deposited'] {
+    border-top: 1px dashed var(--text-3);
+}

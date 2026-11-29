@@ -1,0 +1,13 @@
+.change {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.change[data-direction='gain'] {
+    color: var(--gain);
+}
+
+.change[data-direction='loss'] {
+    color: var(--loss);
+}

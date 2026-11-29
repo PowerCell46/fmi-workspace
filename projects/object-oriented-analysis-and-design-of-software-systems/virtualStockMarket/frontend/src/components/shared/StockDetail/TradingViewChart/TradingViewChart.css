@@ -1,0 +1,18 @@
+.trading-view-chart {
+    height: 32rem;
+    overflow: hidden;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-box);
+}
+
+.trading-view-chart-widget {
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 900px) {
+    .trading-view-chart {
+        height: 20rem;
+    }
+}

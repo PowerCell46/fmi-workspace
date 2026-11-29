@@ -1,0 +1,89 @@
+.holdings-list {
+    position: sticky;
+    top: 5.75rem;
+    max-height: calc(100svh - 6.75rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+
+.holdings-list-heading {
+    padding: 0 0.75rem 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.holdings-list-count {
+    font-weight: 400;
+    color: var(--text-3);
+}
+
+.holdings-list-row {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--r-ctl);
+}
+
+.holdings-list-row:hover,
+.holdings-list-row[aria-current='true'] {
+    background: var(--panel);
+}
+
+.holdings-list-row[aria-current='true'] {
+    border-color: var(--line-hover);
+}
+
+.holdings-list-main,
+.holdings-list-figures {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.holdings-list-figures {
+    align-items: flex-end;
+}
+
+.holdings-list-ticker,
+.holdings-list-value {
+    font-size: 0.9375rem;
+}
+
+.holdings-list-ticker {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.holdings-list-quantity {
+    font-size: 0.8125rem;
+    color: var(--text-3);
+}
+
+.holdings-list-profit {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.holdings-list-profit[data-direction='gain'] {
+    color: var(--gain);
+}
+
+.holdings-list-profit[data-direction='loss'] {
+    color: var(--loss);
+}
+
+@media (max-width: 900px) {
+    .holdings-list {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+    }
+}

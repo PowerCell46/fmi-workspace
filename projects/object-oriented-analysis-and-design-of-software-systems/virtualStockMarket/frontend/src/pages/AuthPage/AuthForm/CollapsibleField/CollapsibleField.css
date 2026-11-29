@@ -1,0 +1,17 @@
+.collapsible-field {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 550ms var(--ease), opacity 300ms ease;
+}
+
+.collapsible-field[data-open='true'] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 550ms var(--ease), opacity 400ms ease 150ms;
+}
+
+.collapsible-field-inner {
+    min-height: 0;
+    overflow: hidden;
+}

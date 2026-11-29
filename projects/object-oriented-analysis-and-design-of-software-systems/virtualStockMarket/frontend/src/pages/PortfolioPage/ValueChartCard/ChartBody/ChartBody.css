@@ -1,0 +1,31 @@
+.chart-body-placeholder {
+    min-height: 20.625rem;
+    margin-bottom: 0.5rem;
+    background: var(--panel);
+    border-radius: var(--r-ctl);
+}
+
+.chart-body-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 20.625rem;
+    font-size: 0.9375rem;
+    color: var(--text-3);
+}
+
+.chart-body-retry {
+    padding: 0;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    background: none;
+    border: 0;
+}
+
+.chart-body-retry:hover {
+    text-decoration-color: var(--text);
+}

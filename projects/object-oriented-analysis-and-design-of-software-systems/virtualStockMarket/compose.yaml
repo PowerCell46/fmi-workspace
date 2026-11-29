@@ -1,0 +1,11 @@
+services:
+    server:
+        build: ./server
+        environment:
+            MOCK_LATENCY_MS: "250"
+    frontend:
+        build: ./frontend
+        environment:
+            API_PROXY_TARGET: http://server:4000
+        depends_on:
+            - server

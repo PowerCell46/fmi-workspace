@@ -1,0 +1,47 @@
+.stock-about {
+    max-width: 46rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+
+.stock-about-title {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.stock-about-summary {
+    font-size: 0.9375rem;
+    color: var(--text-2);
+}
+
+.stock-about-summary[data-clamped='true'] {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+}
+
+.stock-about-more {
+    margin-top: 0.375rem;
+    padding: 0;
+    font-weight: 600;
+    color: var(--text);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+}
+
+.stock-about-more:hover {
+    text-decoration-color: var(--text);
+}
+
+.stock-about-meta {
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--text-3);
+}

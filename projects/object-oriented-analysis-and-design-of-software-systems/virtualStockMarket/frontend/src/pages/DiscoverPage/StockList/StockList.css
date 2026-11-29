@@ -1,0 +1,33 @@
+.stock-list-title {
+    margin: 0.5rem 0.75rem 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.stock-list-group + .stock-list-group {
+    margin-top: 0.75rem;
+}
+
+.stock-list-sector {
+    position: sticky;
+    top: -0.5rem;
+    z-index: 1;
+    padding: 0.75rem 0.75rem 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-3);
+    background: var(--bg);
+}
+
+.stock-list-placeholder {
+    min-height: 2.75rem;
+    margin-bottom: 0.25rem;
+    background: var(--panel);
+    border-radius: var(--r-ctl);
+}
+
+.stock-list-empty {
+    padding: 0 0.75rem;
+    color: var(--text-3);
+}

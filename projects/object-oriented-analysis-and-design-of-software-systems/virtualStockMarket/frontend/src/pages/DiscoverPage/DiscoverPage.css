@@ -1,0 +1,43 @@
+.discover-page {
+    display: grid;
+    grid-template-columns: 21rem minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: 100dvh;
+    padding-top: 5.25rem;
+}
+
+.discover-page-list,
+.discover-page-detail {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+
+.discover-page-list {
+    padding: 0.5rem 0.75rem 6rem 1rem;
+    border-right: 1px solid var(--line);
+}
+
+.discover-page-detail {
+    padding: 0.5rem 2rem 6rem;
+}
+
+@media (max-width: 900px) {
+    .discover-page {
+        display: block;
+        height: auto;
+        min-height: 100dvh;
+    }
+
+    .discover-page-list {
+        padding: 0.5rem 1rem 6rem;
+        overflow-y: visible;
+        border-right: 0;
+    }
+
+    .discover-page-detail {
+        padding: 0.5rem 1rem 6rem;
+        overflow-y: visible;
+    }
+}

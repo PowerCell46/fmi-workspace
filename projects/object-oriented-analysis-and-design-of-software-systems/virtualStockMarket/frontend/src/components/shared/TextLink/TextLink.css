@@ -1,0 +1,16 @@
+.text-link {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.text-link:hover {
+    text-decoration-color: var(--text);
+}

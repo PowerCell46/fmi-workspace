@@ -1,0 +1,34 @@
+.price-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-box);
+}
+
+.price-box-label {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--text-3);
+}
+
+.price-box-price {
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.price-box-actions {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.price-box-actions[data-has-sell='true'] {
+    grid-template-columns: 1fr 1fr;
+}

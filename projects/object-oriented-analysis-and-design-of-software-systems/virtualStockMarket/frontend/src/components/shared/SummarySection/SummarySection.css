@@ -1,0 +1,31 @@
+.summary-section {
+    margin-bottom: 3rem;
+}
+
+.summary-section-heading {
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-2);
+}
+
+.summary-section-box {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-box);
+}
+
+.summary-section-note {
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--text-3);
+}
+
+@media (max-width: 760px) {
+    .summary-section-box {
+        grid-auto-flow: row;
+    }
+}
