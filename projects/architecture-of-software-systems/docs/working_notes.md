@@ -95,3 +95,6 @@ Event, който message broker-а получава ще бъде рефере�
   "persistedAt": "2026-11-23T19:00:00Z"
 }
 ```
+
+Rate Limiter using Spring Cloud Gateway and Redis example
+https://www.youtube.com/watch?v=0LoqPg6h6wc

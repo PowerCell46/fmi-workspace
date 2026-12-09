@@ -1,6 +1,6 @@
 - Currency interest
 
-- integrated AI portfolio analyzer
+- integrated AI portfolio analyzer chatbot
 
 - проверка, че клиентът не е част от блеклисти (издирван от ГДБОП, ЕС например)
 
