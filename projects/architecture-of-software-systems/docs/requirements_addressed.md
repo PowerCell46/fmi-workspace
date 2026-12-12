@@ -27,3 +27,12 @@ IoT gateway components:
 ![iot_gateway_first](images/iot_gateway_first.png)
 
 ![iot_gateway_second](images/iot_gateway_second.png)
+
+**When the server receives a request from a sensor reading:**
+- if the secret key is invalid (3-5 times): we blacklist the IP and don't allow more requests from this user on gateway level; so before forwarding the request to the SensorService, we check that the IP is not blacklisted. Then we forward the request to the sensor service. If the secret-key & the id is valid, we write the entry to TimescaleDB (with an outbox)
+
+![sensor_internal_architecture](images/sensor_internal_architecture.png)
+
+---
+5. IOS, Android and Web client/s
+

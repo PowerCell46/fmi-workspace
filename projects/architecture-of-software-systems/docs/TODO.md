@@ -44,9 +44,6 @@ GDPR related:
 
 Can rabbit MQ have more than one consumers per topic/partition? - can the same message be consumed by more than 1 consumers
 
-For the sensors making a request to the system: should we have rate limiting or directly the API gateway to forward the requests to the SensorService
-- the only reason not to have rate limiting is to decrease the processing time or the request so the data is up to date as close as possible
-
 each IoT sensor has to have a unique secret key, not a shared one
 
 For 5. of the requirements: is Capacitor a guide suite for our case
