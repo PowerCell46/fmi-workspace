@@ -7,27 +7,25 @@ class FiledProblem {
 
     private User user;
 
-    private BigDecimal latitude;
-
-    private BigDecimal longitude;    
+    private Coordinates coordinates;
 
     private FiledProblemType problemType;
 
-    private String imageUrl; // The idea is that the image is stored in an object storage, we don't persist it on the file system or in the database
+    private String imageUrl; // The image is stored in an object storage, we don't persist it on the file system or in the database
 
-    private FiledProblemStatus status;
+    private OutboxStatus status;
 }
 ```
 
 ---
-### FiledProblemStatus enumeration
+### Coordinates
 
 ```java
-enum FiledProblemStatus {
+class Coordinates {
 
-    PERSISTED, // The entry was successfully persisted when the user submitted it
+    private BigDecimal latitude;
 
-    // TODO: Think of the statuses
+    private BigDecimal longitude;    
 }
 ```
 
