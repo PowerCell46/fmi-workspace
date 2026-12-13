@@ -1,0 +1,23 @@
+name: safesteps
+services:
+  app:
+    build: .
+    image: safesteps-demo:local
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    environment:
+      GATEWAY_KEY: ${GATEWAY_KEY:-demo-only}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      start_period: 3s
+      timeout: 3s
+  gateway:
+    image: safesteps-demo:local
+    pull_policy: never
+    command: ["node", "gateway.mjs"]
+    environment:
+      API_URL: http://app:8080
+      GATEWAY_KEY: ${GATEWAY_KEY:-demo-only}
+    depends_on:
+      - app
