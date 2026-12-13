@@ -1,9 +1,6 @@
 
 ### Homework questions:
 
-- What type of database should we use for the application?
-    TimescaleDB or Clickhouse; PostGIS
-
 ---
 - Платформата трябва да поддържа автоматично архивиране на данните на всеки 6 часа: How should this be implemented? - sending docker volumes every 6 hours? Or something else?
     Dump the DB is a better approach
@@ -44,6 +41,8 @@ GDPR related:
 
 Can rabbit MQ have more than one consumers per topic/partition? - can the same message be consumed by more than 1 consumers
 
-each IoT sensor has to have a unique secret key, not a shared one
-
 For 5. of the requirements: is Capacitor a guide suite for our case
+
+15. изисквания към фронтенда за контраст, цветове за хора с нарушено зрение
+
+Да питаме AI agent какво според него се прави оператора за данни когато получи приоритизирани filed reports.

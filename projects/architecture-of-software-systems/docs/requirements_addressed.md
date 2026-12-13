@@ -36,3 +36,23 @@ IoT gateway components:
 ---
 5. IOS, Android and Web client/s
 
+Capacitor is a tool that allows you to take an existing web application (HTML, CSS, JS) and package it as a native IOS and Android Application. *Doesn't actually convert the frontend code into Swift/Kotlin. It runs your web application inside a native application container.*
+- Bridge between two environments: Web environment; Native environment
+Capacitor creates native projects for both platforms and embeds your web application inside a native WebView. A webView is essentially a browser embedded inside a native application.
+
+Capacitor - Fireship: <br/>
+https://youtu.be/x2jRs7Qqai8?si=cL3vN3xNNX2-zrMm
+
+Can you publish these applications to the App Store and Google play?
+- yes. This is one of the main purposes of Capacitor. It doesn't guarantee store approval. **You still need to comply with Apple's and Google's application requirements, including appropriate functionality, privacy disclosures, permissions and store policies.**
+
+If the application is properly developed, the visual quality can be virtually indistinguishable from an application built with React Native, Flutter, or native Swift/Kotlin.
+
+Things to be careful with:
+- keyboard behaviour
+- startup time (a large JS bundle can increase app startup time)
+*Test scrolling, animations, keyboard behaviour, navigation and responsiveness.*
+
+---
+
+13. в обосновката, освен това да обясним, че сме планирали архиктурно, че рикуеста се обработва за минимално време, да обясним, че имаме Jmeter load tests, които показват пред клиента, че нашата система издържа на натоварване от 10 000 рикуеста от мок сензори в докер евнвайрънмент.
