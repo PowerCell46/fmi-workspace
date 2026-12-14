@@ -17,12 +17,12 @@ class User {
 ```java
 enum Role {
 
-    CITIZEN, // (registered user)
+    CITIZEN, // registered user
  
-    SUPPORT_OPERATOR, // (служител или външен партньор, отговарящ за инфраструктурата)
+    SUPPORT_OPERATOR, // служител или външен партньор, отговарящ за инфраструктурата (physical urban pedestrian network and its supporting street elements)
  
     DATA_ANALYZER,
  
-    ADMINISTRATOR // admin
+    ADMINISTRATOR
 }
 ```
