@@ -11,7 +11,13 @@ IMPORTANT: **Erasure also means the data has to go from everywhere: DB, logs, se
 ---
 ### Endpoint where we allow a user to export their data
 In the same place in the UI as the delete account, we should allow the option to the user to export their data in a structured way (JSON for example);
-All user related data + related entity entries (FiledProblem).
+All user data + related entity entries (FiledProblem).
+
+GET request
+
+---
+### Endpoint where the user can download a ZIP with all images of the filed problems files
+Related to the endpoint above, here we allow the users to download their images that was uploaded by them to the system. Of fource authenticated endpoint. 
 
 GET request
 
