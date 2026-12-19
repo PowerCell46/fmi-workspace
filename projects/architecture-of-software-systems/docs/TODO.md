@@ -12,29 +12,6 @@
     Archive: object storage + Parquet file format
 
 ---
-- Данните трябва да се съхраняват и обработват съгласно GDPR и свързаните наредби: what does it consits of? На какви периоди се трият данните на потребителите?
-    General data regulation protection
-    personal data: any data that can identify you: name, phone number, username, ip address, location, sexual orientatiom, health data, political opinions
-    - Maybe that means that we should have an endpoint where a user can delete his account (we need to think what happens to other entities referencing the user)
-
----
-GDPR related: 
-    Retention: don't keep logs and inactive accounts forever.
-
-    use HTTPS
-
-    removing the user related data from logs (for example when creating a FiledProblem, don't log the username; only log username on register, don't log it on login and logout, because it will create problems when we have to delete the logs)
-    
-    if you use third-party hosting or email, check that they have a DPA (Data Processing Agreement)
-    
-    put an email in the privacy notice where users can send requests.
-
-    Endpoint related:
-        Decide and note why you process the data. 
-            For a login system it's usually "contract" (providing the service). 
-            If you add anything optional (analytics, marketing emails), that needs consent.
-        know who decides and how you'd notify users and the authority (72 hours) if something leaks. A few lines in a doc is enough.
-        keep a short note of what data you store, where, and why. It also makes the privacy notice easy to write.
 
 Може архивната ни база да е DataWarehouse (различна от работещата), което ще е доста подходящо за аналитичната функционалност 
     (трябва да се види дали може да се трие от нея и да се правят промени за GDPR related stuff) - как се случват read операциите?
@@ -98,8 +75,5 @@ Field Maintenance Operator — служител от мобилен екип
 Спокойно може да се запази един актьор Maintenance Operator, който обединява отговорностите на координатора и мобилния служител. Не е необходимо да се въвежда цяла система за управление на персонала.
 
 Да се документира това като Design Assumption (проектантско допускане), тъй като оригиналното изискване не позволява еднозначно определяне на ролята.
-
-14. По какъв начин можем да уверим клиента, за високо ниво на uptime - има ли някакви готови решения, които примерно пингват/правят рикуести до системата и водят статистки, ча системата работи; въпросът е че можем да имаме повече от една инсталация (на повече от един сървър)
-OR - избрали сме да диплойваме на AWS/Azure, които ни гарантират 99.999% uptime;
 
 in the architecture: add export service?
