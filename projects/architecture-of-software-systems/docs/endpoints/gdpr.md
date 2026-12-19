@@ -1,3 +1,6 @@
+General data protection regulation (GDPR) - sets strict rules how organizations collect, use, store, protect personal data.
+    personal data: any data that can identify you: name, phone number, username, ip address, location, sexual orientatiom, health data, political opinions
+
 ### Endpoint where we allow a user to delete their account
 In the UI we should have some option where the user could delete his account. In order to do it, he/she has to click confirm at least once
 + write down the username exactly matching. If that's the case we make a request to this endpoint
