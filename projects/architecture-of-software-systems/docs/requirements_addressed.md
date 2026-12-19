@@ -79,8 +79,12 @@ Things to be careful with:
 
 ---
 
-14. помислили сме за това да има повече от една локация, на която да имаме инстанции, защото ако дори имаме сетъп на кубернетис, това не ни гарантира, че ако стане нещо със сървъра ще имаме наличност.
-
+14. Избрали сме приложението да бъде диплойнато на Digital ocean, поради следните причини:
+- една от най-добрите съотношения между качество на услуга и цена на пазара към този момент
+- техническа запознатост: работил/и съм/сме с digital ocean и няма да има learning curve за работа с cloud provider-a
+- предоставят множество дата центрове, разпложени на различни геолокации: така имаме сигурност, че ако нещо като природно бедствие недай си боже се случи на една от локациите, системата няма да загуби данните си, както и ще продължи да оперира.
+- позволява скалиране на ресурсите, без да се налага рестарт (ако рам-а, CPU-то не са ни достатъчни, през техния UI може да се увеличат без да се налага прехвърляне, както е в други Cloud provider-и като Hetzner)
+Освен това сме планирали Docker compose-a да има конфигурирани пропъртита за всеки контейнер като `restart: always`, като разбира се тук трябва да се внимава контейнера да не изпадне в безкраен цикъл на спиране и пускане.
 99.9% от 1 година, позволява до 8 часа и 46 минути downtime
 ```
 365 дни по 24 часа = 8760 часа
@@ -89,12 +93,21 @@ downtime позволен процент: 100% - 99.9 = 0.01%
 умножаваме: 8760 х 0.001 = 8.76 часа == 8h 45m 36s
 ```
 
-uptime monitoring: continiously checking whether the application is accessible and functional.
+- uptime monitoring: continiously checking whether the application is accessible and functional.
     - UptimeRobot, BetterStack, Pingdom, Prometheus + Graffana
 You can configure alerts when an installation goes down.
 *The monitoring system has to be hosted independently of the system it monitors*
-high availability: designing the infrastructure so that invidivual failures don't bring the application down.
-service level agreement (SLA): formally committing to a certain level of availability for your customers.
+- high availability: designing the infrastructure so that invidivual failures don't bring the application down.
+- service level agreement (SLA): formally committing to a certain level of availability for your customers.
+
+За архивирането разгледахме разликите между бекъп и архивиране и намерихме следното решение - cron job, който на всеки 6 часа прави дъмп на базата и изпраща под криптиран вид информация на дадена локация. Старите бекъпи се почистват, за да не заемат излишно място.
+
+Dump the DB is a better approach
+```terminal
+docker exec my-db pg_dump -U myuser -Fc mydb > /backups/mydb_$(date +%F_%H%M).dump
+```
+automation: put the commands in a script; schedule with a cron job; compress, send to the target location; add retention (delete dumps older than 14 days); log failures and alert on them
+Archive: object storage + Parquet file format
 
 ---
 

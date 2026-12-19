@@ -1,18 +1,6 @@
 
 ### Homework questions:
 
----
-- Платформата трябва да поддържа автоматично архивиране на данните на всеки 6 часа: How should this be implemented? - sending docker volumes every 6 hours? Or something else?
-    Dump the DB is a better approach
-    ```terminal
-    docker exec my-db pg_dump -U myuser -Fc mydb > /backups/mydb_$(date +%F_%H%M).dump
-    ```
-    automation: put the commands in a script; schedule with a cron job; compress, send to the target location; add retention (delete dumps older than 14 days); log failures and alert on them
-    ---
-    Archive: object storage + Parquet file format
-
----
-
 Може архивната ни база да е DataWarehouse (различна от работещата), което ще е доста подходящо за аналитичната функционалност 
     (трябва да се види дали може да се трие от нея и да се правят промени за GDPR related stuff) - как се случват read операциите?
 
