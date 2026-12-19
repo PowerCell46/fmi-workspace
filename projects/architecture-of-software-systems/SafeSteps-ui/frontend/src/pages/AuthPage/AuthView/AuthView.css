@@ -1,0 +1,157 @@
+/* Views are stacked; the panel's stage sets its height from the active one. */
+.auth-view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    visibility: hidden;
+    transition: visibility 0s 0.25s;
+}
+
+.auth-view-active {
+    visibility: visible;
+    transition: visibility 0s;
+}
+
+.auth-view-rise {
+    opacity: 0;
+    transform: translateY(0.625rem);
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.auth-view-active .auth-view-rise {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity 0.5s 0.25s,
+        transform 0.7s 0.25s var(--ease);
+}
+
+.auth-view-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.625rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.auth-view-title:focus {
+    outline: none;
+}
+
+.auth-view-lead {
+    margin: 0 0 1.75rem;
+    color: var(--muted);
+}
+
+.auth-view-form {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.auth-view-form-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin: 0;
+    font-weight: 700;
+    color: var(--error);
+}
+
+.auth-view-form-error-icon {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.1rem;
+}
+
+.auth-view-submit {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    font: inherit;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border: 0;
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    transition:
+        background-color 0.3s ease,
+        box-shadow 0.4s var(--ease),
+        transform 0.3s var(--ease);
+}
+
+.auth-view-submit:hover:not(:disabled) {
+    background: var(--accent-hover);
+    box-shadow: 0 0.5rem 1.75rem rgba(74, 222, 128, 0.35);
+    transform: translateY(-1px);
+}
+
+.auth-view-submit:active:not(:disabled) {
+    transform: none;
+    box-shadow: 0 0.125rem 0.625rem rgba(74, 222, 128, 0.3);
+}
+
+.auth-view-submit:disabled {
+    opacity: 0.7;
+    cursor: progress;
+}
+
+.auth-view-submit-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform 0.4s var(--ease);
+}
+
+.auth-view-submit:hover:not(:disabled) .auth-view-submit-icon {
+    transform: translateX(0.25rem);
+}
+
+.auth-view-status {
+    margin: 0;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.auth-view-status:empty {
+    display: none;
+}
+
+.auth-view-switch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 0.5rem;
+    margin: 1.5rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(94, 138, 110, 0.35);
+    color: var(--muted);
+}
+
+.auth-view-switch-button {
+    min-height: 2.75rem;
+    padding: 0.25rem 0.5rem;
+    font: inherit;
+    font-weight: 800;
+    color: var(--accent);
+    background: transparent;
+    border: 0;
+    border-radius: 0.5rem;
+    text-decoration: underline;
+    text-decoration-thickness: 0.125rem;
+    text-underline-offset: 0.25rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.auth-view-switch-button:hover {
+    color: var(--accent-hover);
+}

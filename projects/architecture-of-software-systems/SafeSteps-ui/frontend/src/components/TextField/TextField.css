@@ -1,0 +1,143 @@
+.text-field {
+    position: relative;
+}
+
+.text-field-input {
+    display: block;
+    width: 100%;
+    height: 3.5rem;
+    padding: 1.4rem 1rem 0.4rem 3rem;
+    font: inherit;
+    color: var(--ink);
+    background: rgba(6, 20, 13, 0.55);
+    border: 0.09375rem solid var(--line);
+    border-radius: var(--radius-control);
+    /* Invisible outline so the focus ring still shows in forced-colors mode. */
+    outline: 0.125rem solid transparent;
+    text-shadow: 0 0 0 transparent;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.25s,
+        background-color 0.2s,
+        color 0.16s ease,
+        text-shadow 0.16s ease;
+}
+
+.text-field-input-with-adornment {
+    padding-right: 5.5rem;
+}
+
+/* The password text melts into a blur while the input type changes. Must match PasswordField's TYPE_SWAP_MS. */
+.text-field-input-blurred {
+    color: transparent;
+    text-shadow: 0 0 0.625rem rgba(234, 243, 236, 0.9);
+}
+
+.text-field-input:hover {
+    border-color: #8bbf9f;
+}
+
+.text-field-input:focus {
+    background: rgba(6, 20, 13, 0.8);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.1875rem rgba(74, 222, 128, 0.28), 0 0 1.75rem rgba(74, 222, 128, 0.22);
+}
+
+.text-field-input[aria-invalid='true'] {
+    border-color: var(--error);
+}
+
+.text-field-input[aria-invalid='true']:focus {
+    box-shadow: 0 0 0 0.1875rem rgba(255, 154, 144, 0.28), 0 0 1.75rem rgba(255, 154, 144, 0.18);
+}
+
+.text-field-input:-webkit-autofill {
+    -webkit-text-fill-color: var(--ink);
+    box-shadow: 0 0 0 6.25rem #0a1d14 inset;
+    caret-color: var(--ink);
+}
+
+.text-field-icon {
+    position: absolute;
+    top: 1.0625rem;
+    left: 1rem;
+    width: 1.375rem;
+    height: 1.375rem;
+    color: var(--muted);
+    pointer-events: none;
+    transition: color 0.2s;
+}
+
+.text-field-input:hover ~ .text-field-icon,
+.text-field-input:focus ~ .text-field-icon {
+    color: var(--accent);
+}
+
+.text-field-input[aria-invalid='true'] ~ .text-field-icon {
+    color: var(--error);
+}
+
+/* A real label that floats up when the field has text or focus. */
+.text-field-label {
+    position: absolute;
+    top: 1.0625rem;
+    left: 3rem;
+    color: var(--muted);
+    transform-origin: left top;
+    pointer-events: none;
+    transition: transform 0.25s var(--ease), color 0.2s;
+}
+
+.text-field-input:focus ~ .text-field-label,
+.text-field-input:not(:placeholder-shown) ~ .text-field-label,
+.text-field-input:-webkit-autofill ~ .text-field-label {
+    transform: translateY(-0.7rem) scale(0.8);
+}
+
+.text-field-input:focus ~ .text-field-label {
+    color: var(--accent);
+}
+
+.text-field-valid {
+    position: absolute;
+    top: 1.1875rem;
+    right: 1rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--accent);
+    pointer-events: none;
+    animation: text-field-valid-pop 0.35s var(--ease);
+}
+
+.text-field-valid-shifted {
+    right: 3.5rem;
+}
+
+@keyframes text-field-valid-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.text-field-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin: 0.5rem 0 0;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--error);
+}
+
+.text-field-error-icon {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.1rem;
+}

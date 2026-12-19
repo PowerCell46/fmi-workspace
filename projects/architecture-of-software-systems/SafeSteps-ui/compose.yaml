@@ -1,0 +1,9 @@
+services:
+    server:
+        build: ./server
+    frontend:
+        build: ./frontend
+        environment:
+            API_PROXY_TARGET: http://server:4000
+        depends_on:
+            - server

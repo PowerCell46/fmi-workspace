@@ -1,0 +1,60 @@
+.terrain {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: radial-gradient(120% 90% at 15% 30%, #0b2a1a 0%, var(--bg) 60%);
+    pointer-events: none;
+}
+
+.terrain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(6, 20, 13, 0.7) 0%, rgba(6, 20, 13, 0) 55%),
+        radial-gradient(90% 90% at 50% 50%, transparent 40%, rgba(6, 20, 13, 0.7) 100%);
+}
+
+.terrain-map {
+    position: absolute;
+    inset: -8%;
+    background: url('/contours.svg') center / cover no-repeat;
+    transform: translate3d(0, 0, 0) scale(1.04);
+    transition: transform 1.4s var(--ease);
+}
+
+.terrain-map-shifted {
+    transform: translate3d(-3.5%, -2.5%, 0) scale(1.16) rotate(1.2deg);
+}
+
+/* Sensor pins pulse twice, then rest. */
+.terrain-pin {
+    position: absolute;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: -0.25rem 0 0 -0.25rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0.25rem rgba(74, 222, 128, 0.15);
+}
+
+.terrain-pin::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    animation: terrain-pin-pulse 2s ease-out 2;
+}
+
+@keyframes terrain-pin-pulse {
+    from {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+
+    to {
+        transform: scale(5);
+        opacity: 0;
+    }
+}
