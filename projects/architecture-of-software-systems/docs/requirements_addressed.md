@@ -110,6 +110,27 @@ automation: put the commands in a script; schedule with a cron job; compress, se
 Archive: object storage + Parquet file format
 
 ---
+15. За покриване на изискването сме планирали да се използва WCAG 2.2 (accessability standard), Level AA (55 изисквания) като целеви стандарт във фронтенда на приложението.
+Изисквания/ 4 принципа:
+- content must be *Perceivable* (nothing important should be invisible), *Operable* (should never require only 1 way to use it; the interface cannot require interaction that a user cannot perform), *Understandable* (people shouldn't guess what's happening or what happens next), and *Robust* (must continue to work as technologies evolve; users must be able to access the content as technologies advance) **(POUR)**
+- Color contrast of at least 4.5:1 for regular text and its background
+- Text that can be resized without loss of content or functionality
+- Consistent navigation and consistent identification across pages
+- Keyboard navigation: all or most of the functionality is accessible with keyboard only
+- No keyboard traps: users must be able to navigate away from every interactive component.
+- Clear language: understandable labels, instructions and descriptions.
+- Predictable behaviour: Navigation, controls and interface elements should behave consistently across pages. 
+- Error identification and suggestions for recovery
+- Text to speech (TTS): гласово възпроизвеждане на предупреждения
+- Screen reader support: използване на системата от незрящи
+- visual and audio alerts: предупреждения чрез различни сетива
+
+За верификация и доказуемост, може да използваме следните инструменти: 
+- Lighthouse (вграден в Хром браузър)
+- axe DevTools
+- NVDA
+
+---
 
 16. За да работим съгласно GDPR изискванията и системата да може да бъде използвана на територията на Европейския съюз сме взели следните решения:
 - използваме HTTPS, за да може данните, които пътуват по мрежата да бъдат криптирани и да не могат хора с лоши намерение (man in the middle) да виждат какво се изпраща. TLS за всички комуникационни канали.
