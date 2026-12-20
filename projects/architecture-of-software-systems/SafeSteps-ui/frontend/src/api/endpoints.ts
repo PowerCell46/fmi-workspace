@@ -6,5 +6,8 @@ export const ENDPOINTS = {
     auth: {
         login: `${API_V1}/auth/login`,
         register: `${API_V1}/auth/register`,
+        logout: `${API_V1}/auth/logout`,
+        me: `${API_V1}/auth/me`,
     },
+    filedProblems: `${API_V1}/filed-problems`,
 } as const;

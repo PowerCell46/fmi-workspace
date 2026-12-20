@@ -29,3 +29,9 @@
         padding: 3rem 4rem 3rem 1rem;
     }
 }
+
+@media (max-width: 23.99rem) {
+    .auth-page-panel-wrap {
+        padding-inline: 0.75rem;
+    }
+}

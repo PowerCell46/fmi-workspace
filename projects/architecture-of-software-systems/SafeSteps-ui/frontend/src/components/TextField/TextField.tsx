@@ -11,7 +11,8 @@ interface TextFieldProps {
     icon: IconName;
     value: string;
     autoComplete: string;
-    type?: 'text' | 'password';
+    type?: 'text' | 'password' | 'datetime-local';
+    inputMode?: 'decimal';
     error?: string;
     rules?: RuleCheck[];
     isBlurred?: boolean;
@@ -41,6 +42,7 @@ function TextField({
     value,
     autoComplete,
     type = 'text',
+    inputMode,
     error,
     rules,
     isBlurred = false,
@@ -61,6 +63,7 @@ function TextField({
                 id={id}
                 name={name}
                 type={type}
+                inputMode={inputMode}
                 value={value}
                 placeholder=" "
                 autoComplete={autoComplete}
@@ -70,7 +73,12 @@ function TextField({
                 aria-describedby={describedBy || undefined}
                 onChange={onChange}
             />
-            <label className="text-field-label" htmlFor={id}>{label}</label>
+            <label
+                className={type === 'datetime-local' ? 'text-field-label text-field-label-raised' : 'text-field-label'}
+                htmlFor={id}
+            >
+                {label}
+            </label>
             <Icon name={icon} className="text-field-icon" />
             {isValid && (
                 <Icon

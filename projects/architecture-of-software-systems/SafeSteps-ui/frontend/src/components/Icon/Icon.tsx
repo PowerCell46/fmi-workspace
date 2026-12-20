@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export type IconName = 'user' | 'lock' | 'eye' | 'eye-off' | 'alert' | 'dot' | 'check' | 'arrow';
+export type IconName = 'user' | 'lock' | 'eye' | 'eye-off' | 'alert' | 'dot' | 'check' | 'arrow' | 'pin' | 'clock' | 'tag' | 'chevron' | 'camera' | 'crosshair';
 
 interface IconProps {
     name: IconName;
@@ -54,6 +54,37 @@ const ICON_SHAPES: Record<IconName, ReactNode> = {
         <>
             <circle cx="12" cy="12" r="10" fill="currentColor" />
             <path d="M7.5 12.5l3 3 6-6.5" {...STROKE} stroke={FILLED_SYMBOL_INK} strokeWidth="2.4" />
+        </>
+    ),
+    pin: (
+        <>
+            <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" {...STROKE} strokeWidth="1.8" />
+            <circle cx="12" cy="10" r="2.4" {...STROKE} strokeWidth="1.8" />
+        </>
+    ),
+    clock: (
+        <>
+            <circle cx="12" cy="12" r="9" {...STROKE} strokeWidth="1.8" />
+            <path d="M12 7v5l3.5 2" {...STROKE} strokeWidth="1.8" />
+        </>
+    ),
+    tag: (
+        <>
+            <path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7a1 1 0 0 1 .7.3l7.8 7.8a1 1 0 0 1 0 1.4l-7.4 7.4a1 1 0 0 1-1.4 0l-7.8-7.8a1 1 0 0 1-.3-.7Z" {...STROKE} strokeWidth="1.8" />
+            <circle cx="8" cy="8" r="1.3" fill="currentColor" />
+        </>
+    ),
+    chevron: <path d="M6 9l6 6 6-6" {...STROKE} strokeWidth="2" />,
+    camera: (
+        <>
+            <path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.4-2h6.2l1.4 2h2A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5Z" {...STROKE} strokeWidth="1.8" />
+            <circle cx="12" cy="13" r="3.4" {...STROKE} strokeWidth="1.8" />
+        </>
+    ),
+    crosshair: (
+        <>
+            <circle cx="12" cy="12" r="6.5" {...STROKE} strokeWidth="1.8" />
+            <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" {...STROKE} strokeWidth="1.8" />
         </>
     ),
     arrow: <path d="M5 12h14M13 6l6 6-6 6" {...STROKE} strokeWidth="2.2" />,

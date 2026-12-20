@@ -1,16 +1,15 @@
 import { useState, type FormEvent, type Ref } from 'react';
-import { login, register, type Credentials } from '../../../api/auth';
-import { ApiError, type FieldErrors, type FieldName } from '../../../api/request';
+import { useNavigate } from 'react-router-dom';
+import type { Credentials } from '../../../api/auth';
+import { ApiError, hasFieldErrors, type FieldErrors, type FieldName } from '../../../api/request';
 import Icon from '../../../components/Icon/Icon';
 import PasswordField from '../../../components/PasswordField/PasswordField';
+import PrimaryButton from '../../../components/PrimaryButton/PrimaryButton';
 import TextField from '../../../components/TextField/TextField';
+import { useAuth } from '../../../contexts/AuthContext';
+import { ROUTES } from '../../../routes';
 import type { AuthMode } from '../authMode';
-import {
-    hasFieldErrors,
-    PASSWORD_RULES,
-    USERNAME_RULES,
-    validateCredentials,
-} from './authValidation';
+import { PASSWORD_RULES, USERNAME_RULES, validateCredentials } from './authValidation';
 import './AuthView.css';
 
 interface AuthViewProps {
@@ -27,7 +26,6 @@ interface ModeCopy {
     submittingLabel: string;
     switchPrompt: string;
     switchAction: string;
-    successMessage: (username: string) => string;
 }
 
 const MODE_COPY: Record<AuthMode, ModeCopy> = {
@@ -38,7 +36,6 @@ const MODE_COPY: Record<AuthMode, ModeCopy> = {
         submittingLabel: 'Signing in…',
         switchPrompt: 'New to SafeSteps?',
         switchAction: 'Create an account',
-        successMessage: (username) => `Signed in as ${username}.`,
     },
     register: {
         title: 'Create your account',
@@ -47,7 +44,6 @@ const MODE_COPY: Record<AuthMode, ModeCopy> = {
         submittingLabel: 'Creating account…',
         switchPrompt: 'Already have an account?',
         switchAction: 'Sign in',
-        successMessage: (username) => `Account ${username} created.`,
     },
 };
 
@@ -60,9 +56,10 @@ function AuthView({ mode, isActive, viewRef, onSwitchMode }: AuthViewProps) {
     });
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
     const [formError, setFormError] = useState<string | null>(null);
-    const [statusMessage, setStatusMessage] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
 
+    const navigate = useNavigate();
+    const { signIn, signUp } = useAuth();
     const copy = MODE_COPY[mode];
     const isRegister = mode === 'register';
 
@@ -81,17 +78,19 @@ function AuthView({ mode, isActive, viewRef, onSwitchMode }: AuthViewProps) {
     }
 
     async function submit() {
-        const response = isRegister
-            ? await register(credentials)
-            : await login(credentials);
+        if (isRegister) {
+            await signUp(credentials);
 
-        setStatusMessage(copy.successMessage(response.username));
+        } else {
+            await signIn(credentials);
+        }
+
+        navigate(ROUTES.dashboard);
     }
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         setFormError(null);
-        setStatusMessage('');
 
         const errors = validateCredentials(mode, credentials);
 
@@ -157,18 +156,11 @@ function AuthView({ mode, isActive, viewRef, onSwitchMode }: AuthViewProps) {
                         <span>{formError}</span>
                     </p>
                 )}
-                <div className="auth-view-rise">
-                    <button
-                        className="auth-view-submit"
-                        type="submit"
-                        disabled={isSubmitting}
-                        aria-busy={isSubmitting}
-                    >
-                        <span>{isSubmitting ? copy.submittingLabel : copy.submitLabel}</span>
-                        <Icon name="arrow" className="auth-view-submit-icon" />
-                    </button>
+                <div className="auth-view-rise auth-view-submit-row">
+                    <PrimaryButton isBusy={isSubmitting}>
+                        {isSubmitting ? copy.submittingLabel : copy.submitLabel}
+                    </PrimaryButton>
                 </div>
-                <p className="auth-view-status" role="status">{statusMessage}</p>
             </form>
             <p className="auth-view-switch auth-view-rise">
                 <span>{copy.switchPrompt}</span>

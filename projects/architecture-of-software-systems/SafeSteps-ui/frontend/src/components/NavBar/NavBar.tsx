@@ -1,0 +1,37 @@
+import { NavLink } from 'react-router-dom';
+import { useAuth } from '../../contexts/AuthContext';
+import { ROUTES } from '../../routes';
+import SecondaryButton from '../SecondaryButton/SecondaryButton';
+import './NavBar.css';
+
+function buildLinkClassName({ isActive }: { isActive: boolean }): string {
+    return isActive ? 'nav-bar-link nav-bar-link-active' : 'nav-bar-link';
+}
+
+function NavBar() {
+    const { user, signOut } = useAuth();
+
+    return (
+        <header className="nav-bar">
+            <div className="nav-bar-brand">
+                <img
+                    src="/leaf.svg"
+                    alt=""
+                    width="28"
+                    height="28"
+                />
+                <span>SafeSteps</span>
+            </div>
+            <nav className="nav-bar-links" aria-label="Main">
+                <NavLink to={ROUTES.dashboard} end className={buildLinkClassName}>Dashboard</NavLink>
+                <NavLink to={ROUTES.reportProblem} className={buildLinkClassName}>Report a problem</NavLink>
+            </nav>
+            <div className="nav-bar-user">
+                <span className="nav-bar-username">{user?.username}</span>
+                <SecondaryButton onClick={signOut}>Sign out</SecondaryButton>
+            </div>
+        </header>
+    );
+}
+
+export default NavBar;

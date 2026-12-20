@@ -34,10 +34,6 @@ export const PASSWORD_RULES: RuleCheck[] = [
     },
 ];
 
-export function hasFieldErrors(errors: FieldErrors): boolean {
-    return Object.values(errors).some(Boolean);
-}
-
 function validateUsername(username: string, mode: AuthMode): string | undefined {
     if (!username) {
         return 'Enter your username.';

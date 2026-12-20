@@ -1,0 +1,32 @@
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.875rem;
+    font: inherit;
+    font-weight: 700;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.secondary-button:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--surface-2);
+}
+
+.secondary-button:disabled {
+    opacity: 0.7;
+    cursor: progress;
+}
+
+.secondary-button-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--accent);
+}

@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
+import { Navigate } from 'react-router-dom';
+import Terrain from '../../components/Terrain/Terrain';
+import { useAuth } from '../../contexts/AuthContext';
+import { ROUTES } from '../../routes';
 import AuthPanel from './AuthPanel/AuthPanel';
 import type { AuthMode } from './authMode';
 import StoryPanel from './StoryPanel/StoryPanel';
-import Terrain from './Terrain/Terrain';
 import './AuthPage.css';
 
 const PAGE_TITLES: Record<AuthMode, string> = {
@@ -11,6 +14,7 @@ const PAGE_TITLES: Record<AuthMode, string> = {
 };
 
 function AuthPage() {
+    const { status } = useAuth();
     const [mode, setMode] = useState<AuthMode>('login');
 
     useEffect(() => {
@@ -19,6 +23,14 @@ function AuthPage() {
 
     function handleSwitchMode() {
         setMode((currentMode) => (currentMode === 'login' ? 'register' : 'login'));
+    }
+
+    if (status === 'loading') {
+        return null;
+    }
+
+    if (status === 'signed-in') {
+        return <Navigate to={ROUTES.dashboard} replace />;
     }
 
     return (

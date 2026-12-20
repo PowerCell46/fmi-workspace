@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import GlassPanel from '../../../components/GlassPanel/GlassPanel';
 import { useObservedHeight } from '../../../hooks/useObservedHeight';
 import AuthView from '../AuthView/AuthView';
 import type { AuthMode } from '../authMode';
@@ -32,7 +33,7 @@ function AuthPanel({ mode, onSwitchMode }: AuthPanelProps) {
     }, [mode]);
 
     return (
-        <div className="auth-panel">
+        <GlassPanel>
             <div className="auth-panel-badge" aria-hidden="true">
                 <img
                     src="/leaf.svg"
@@ -58,7 +59,7 @@ function AuthPanel({ mode, onSwitchMode }: AuthPanelProps) {
                     onSwitchMode={onSwitchMode}
                 />
             </div>
-        </div>
+        </GlassPanel>
     );
 }
 

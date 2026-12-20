@@ -46,7 +46,12 @@
 
 .auth-view-form {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
+}
+
+.auth-view-submit-row {
+    margin-top: 0.5rem;
 }
 
 .auth-view-form-error {
@@ -63,65 +68,6 @@
     width: 1.25rem;
     height: 1.25rem;
     margin-top: 0.1rem;
-}
-
-.auth-view-submit {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    min-height: 3.25rem;
-    margin-top: 0.5rem;
-    padding: 0.5rem 1.25rem;
-    font: inherit;
-    font-size: 1.0625rem;
-    font-weight: 800;
-    color: var(--accent-ink);
-    background: var(--accent);
-    border: 0;
-    border-radius: var(--radius-control);
-    cursor: pointer;
-    transition:
-        background-color 0.3s ease,
-        box-shadow 0.4s var(--ease),
-        transform 0.3s var(--ease);
-}
-
-.auth-view-submit:hover:not(:disabled) {
-    background: var(--accent-hover);
-    box-shadow: 0 0.5rem 1.75rem rgba(74, 222, 128, 0.35);
-    transform: translateY(-1px);
-}
-
-.auth-view-submit:active:not(:disabled) {
-    transform: none;
-    box-shadow: 0 0.125rem 0.625rem rgba(74, 222, 128, 0.3);
-}
-
-.auth-view-submit:disabled {
-    opacity: 0.7;
-    cursor: progress;
-}
-
-.auth-view-submit-icon {
-    width: 1.25rem;
-    height: 1.25rem;
-    transition: transform 0.4s var(--ease);
-}
-
-.auth-view-submit:hover:not(:disabled) .auth-view-submit-icon {
-    transform: translateX(0.25rem);
-}
-
-.auth-view-status {
-    margin: 0;
-    font-weight: 700;
-    color: var(--accent);
-}
-
-.auth-view-status:empty {
-    display: none;
 }
 
 .auth-view-switch {
