@@ -1,11 +1,16 @@
 ### Filed problems
+Optimistic locking with versioning column; no database row locks are needed
 
 ```java
 class FiledProblem {
 
-    private Instant filedAt; // It could be renamed
+    private Instant createdAt;
 
-    private User user;
+    private Long versionNumber;
+
+    private Instant observedAt;
+
+    private User filedBy;
 
     private Coordinates coordinates;
 
@@ -17,7 +22,9 @@ class FiledProblem {
 
     private SeverityLevel severityLevel;
 
-    private ResolutionStatus resolutionStatus;
+    private ResolutionStatus resolutionStatus = ResolutionStatus.NEW;
+
+    private User claimedBy = null;
 }
 ```
 
@@ -79,6 +86,7 @@ Default value NEW when created, the others are changed by the operator manually.
 
 ```java
 enum ResolutionStatus {
+
     NEW,
 
     ACKNOWLEDGED,

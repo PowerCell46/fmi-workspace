@@ -1,6 +1,6 @@
 .incidents-page {
     /* Shared by the column headings and every row, so the columns line up. */
-    --incident-columns: 3rem minmax(7rem, 2fr) 6.5rem minmax(7rem, 2fr) minmax(4.5rem, 1fr) 4.5rem 9rem;
+    --incident-columns: 3rem minmax(7rem, 2fr) 6.5rem minmax(7rem, 2fr) minmax(4.5rem, 1fr) minmax(5rem, 1fr) 4.5rem 9rem;
 
     width: 100%;
     max-width: 90rem;
@@ -22,6 +22,18 @@
 .incidents-page-message {
     margin: 0;
     color: var(--muted);
+}
+
+.incidents-page-notice {
+    margin: 1rem 0 0;
+    color: var(--accent);
+}
+
+.incidents-page-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
 }
 
 .incidents-page-tabs {

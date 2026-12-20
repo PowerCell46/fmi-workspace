@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { Incident, ResolutionStatus } from '../../api/incidents';
+import { useAuth } from '../../contexts/AuthContext';
 import { distanceInMeters } from '../../utils/distance';
 import type { DevicePosition } from '../../utils/geolocation';
+import ClaimedByMeToggle from './ClaimedByMeToggle/ClaimedByMeToggle';
 import IncidentDetailsModal from './IncidentDetailsModal/IncidentDetailsModal';
 import IncidentRow from './IncidentRow/IncidentRow';
 import { RESOLUTION_STATUS_LABELS, RESOLUTION_STATUSES } from './resolutionStatus';
@@ -29,11 +31,15 @@ function sortBySeverityThenDistance(incidents: Incident[], operatorPosition: Dev
 }
 
 function IncidentsPage() {
-    const { incidents, status, advanceIncident } = useIncidents();
+    const { user } = useAuth();
+    // RequireAuth guarantees a signed-in operator; the empty name only satisfies the type and matches no claim.
+    const operatorUsername = user?.username ?? '';
+    const { incidents, status, notice, advanceIncident, releaseClaimedIncident } = useIncidents(operatorUsername);
     const location = useOperatorLocation();
     const [activeResolutionStatus, setActiveResolutionStatus] = useState<ResolutionStatus>(RESOLUTION_STATUSES[0]);
     const [severityFilter, setSeverityFilter] = useState<SeverityFilterOption>('ALL');
-    const [openedEntry, setOpenedEntry] = useState<IncidentWithDistance | null>(null);
+    const [isClaimedByMeOnly, setIsClaimedByMeOnly] = useState(false);
+    const [openedIncidentId, setOpenedIncidentId] = useState<string | null>(null);
 
     useEffect(() => {
         document.title = 'SafeSteps – Incidents';
@@ -47,9 +53,18 @@ function IncidentsPage() {
         return <p className="incidents-page-message">Loading…</p>;
     }
 
-    const filteredIncidents = incidents.filter((incident) => matchesSeverityFilter(incident.severityLevel, severityFilter));
+    const filteredIncidents = incidents.filter((incident) => (
+        matchesSeverityFilter(incident.severityLevel, severityFilter)
+        && (!isClaimedByMeOnly || incident.claimedBy === operatorUsername)
+    ));
     const activeIncidents = filteredIncidents.filter((incident) => incident.resolutionStatus === activeResolutionStatus);
     const sortedIncidents = sortBySeverityThenDistance(activeIncidents, location.position);
+    const openedIncident = incidents.find((incident) => incident.id === openedIncidentId) ?? null;
+
+    function handleRelease(incident: Incident) {
+        releaseClaimedIncident(incident);
+        setOpenedIncidentId(null);
+    }
 
     return (
         <section className="incidents-page">
@@ -78,10 +93,17 @@ function IncidentsPage() {
                     </button>
                 ))}
             </div>
-            <SeverityFilter
-                activeOption={severityFilter}
-                onChange={setSeverityFilter}
-            />
+            {notice && <p className="incidents-page-notice" role="alert">{notice}</p>}
+            <div className="incidents-page-filters">
+                <SeverityFilter
+                    activeOption={severityFilter}
+                    onChange={setSeverityFilter}
+                />
+                <ClaimedByMeToggle
+                    isActive={isClaimedByMeOnly}
+                    onChange={setIsClaimedByMeOnly}
+                />
+            </div>
             <div
                 id="incidents-panel"
                 role="tabpanel"
@@ -96,7 +118,8 @@ function IncidentsPage() {
                             <span>Problem</span>
                             <span>Severity</span>
                             <span>Coordinates</span>
-                            <span>Filed</span>
+                            <span>Observed</span>
+                            <span>Claimed by</span>
                             <span>Distance</span>
                             <span />
                         </div>
@@ -106,8 +129,9 @@ function IncidentsPage() {
                                     <IncidentRow
                                         incident={entry.incident}
                                         distanceInMeters={entry.distanceInMeters}
-                                        onOpen={() => setOpenedEntry(entry)}
-                                        onAdvance={() => advanceIncident(entry.incident.id)}
+                                        operatorUsername={operatorUsername}
+                                        onOpen={() => setOpenedIncidentId(entry.incident.id)}
+                                        onAdvance={() => advanceIncident(entry.incident)}
                                     />
                                 </li>
                             ))}
@@ -115,11 +139,13 @@ function IncidentsPage() {
                         </>
                     )}
             </div>
-            {openedEntry && (
+            {openedIncident && (
                 <IncidentDetailsModal
-                    incident={openedEntry.incident}
-                    distanceInMeters={openedEntry.distanceInMeters}
-                    onClose={() => setOpenedEntry(null)}
+                    incident={openedIncident}
+                    distanceInMeters={distanceInMeters(location.position, openedIncident)}
+                    operatorUsername={operatorUsername}
+                    onClose={() => setOpenedIncidentId(null)}
+                    onRelease={() => handleRelease(openedIncident)}
                 />
             )}
         </section>

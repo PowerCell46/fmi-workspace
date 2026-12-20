@@ -1,10 +1,11 @@
+import type { ReactNode } from 'react';
 import Icon, { type IconName } from '../../../../components/Icon/Icon';
 import './IncidentDetail.css';
 
 interface IncidentDetailProps {
     iconName: IconName;
     label: string;
-    value: string;
+    value: ReactNode;
 }
 
 function IncidentDetail({ iconName, label, value }: IncidentDetailProps) {

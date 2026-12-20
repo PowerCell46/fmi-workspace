@@ -1,0 +1,23 @@
+.claimed-by-me-toggle {
+    min-height: 2.25rem;
+    padding: 0.25rem 0.875rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--line-subtle);
+    border-radius: 999rem;
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.claimed-by-me-toggle:hover {
+    color: var(--ink);
+}
+
+.claimed-by-me-toggle[aria-pressed='true'] {
+    color: var(--ink);
+    background: var(--surface-2);
+    border-color: var(--line);
+}

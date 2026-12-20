@@ -1,23 +1,26 @@
-import type { Incident } from '../../../api/incidents';
+import { canAdvance, type Incident } from '../../../api/incidents';
 import { formatTimeAgo } from '../../../utils/dateTime';
 import { formatDistance } from '../../../utils/distance';
 import { PROBLEM_TYPE_LABELS } from '../../../utils/problemTypes';
 import { ADVANCE_ACTION_LABELS } from '../resolutionStatus';
 import { formatCoordinates } from '../formatCoordinates';
 import SeverityBadge from '../SeverityBadge/SeverityBadge';
-import ResolutionAction from './ResolutionAction/ResolutionAction';
+import ResolutionAction from '../ResolutionAction/ResolutionAction';
 import './IncidentRow.css';
 
 interface IncidentRowProps {
     incident: Incident;
     distanceInMeters: number;
+    operatorUsername: string;
     onOpen: () => void;
     onAdvance: () => void;
 }
 
-function IncidentRow({ incident, distanceInMeters, onOpen, onAdvance }: IncidentRowProps) {
+function IncidentRow({ incident, distanceInMeters, operatorUsername, onOpen, onAdvance }: IncidentRowProps) {
     const problemTypeLabel = PROBLEM_TYPE_LABELS[incident.problemType];
-    const advanceActionLabel = ADVANCE_ACTION_LABELS[incident.resolutionStatus];
+    const advanceActionLabel = canAdvance(incident, operatorUsername)
+        ? ADVANCE_ACTION_LABELS[incident.resolutionStatus]
+        : null;
 
     return (
         <article className="incident-row" onClick={onOpen}>
@@ -35,7 +38,8 @@ function IncidentRow({ incident, distanceInMeters, onOpen, onAdvance }: Incident
                 <SeverityBadge severityLevel={incident.severityLevel} />
             </div>
             <p className="incident-row-cell">{formatCoordinates(incident)}</p>
-            <p className="incident-row-cell">{formatTimeAgo(incident.filedAt)}</p>
+            <p className="incident-row-cell">{formatTimeAgo(incident.observedAt)}</p>
+            <p className="incident-row-cell">{incident.claimedBy ?? '—'}</p>
             <p className="incident-row-distance">{formatDistance(distanceInMeters)}</p>
             <div className="incident-row-action" onClick={(event) => event.stopPropagation()}>
                 {advanceActionLabel && (

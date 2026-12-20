@@ -1,22 +1,26 @@
 import { useEffect, useRef, type MouseEvent } from 'react';
-import type { Incident } from '../../../api/incidents';
+import { canRelease, type Incident } from '../../../api/incidents';
 import Icon from '../../../components/Icon/Icon';
 import { formatDateTime, formatTimeAgo } from '../../../utils/dateTime';
 import { formatDistance } from '../../../utils/distance';
 import { PROBLEM_TYPE_LABELS } from '../../../utils/problemTypes';
 import { formatCoordinates } from '../formatCoordinates';
 import { RESOLUTION_STATUS_LABELS } from '../resolutionStatus';
+import ResolutionAction from '../ResolutionAction/ResolutionAction';
 import SeverityBadge from '../SeverityBadge/SeverityBadge';
+import CopyableValue from './CopyableValue/CopyableValue';
 import IncidentDetail from './IncidentDetail/IncidentDetail';
 import './IncidentDetailsModal.css';
 
 interface IncidentDetailsModalProps {
     incident: Incident;
     distanceInMeters: number;
+    operatorUsername: string;
     onClose: () => void;
+    onRelease: () => void;
 }
 
-function IncidentDetailsModal({ incident, distanceInMeters, onClose }: IncidentDetailsModalProps) {
+function IncidentDetailsModal({ incident, distanceInMeters, operatorUsername, onClose, onRelease }: IncidentDetailsModalProps) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const problemTypeLabel = PROBLEM_TYPE_LABELS[incident.problemType];
 
@@ -63,7 +67,7 @@ function IncidentDetailsModal({ incident, distanceInMeters, onClose }: IncidentD
             </div>
             <div className="incident-details-modal-body">
                 <h2 id="incident-details-title" className="incident-details-modal-title">{problemTypeLabel}</h2>
-                <p className="incident-details-modal-subtitle">Filed {formatTimeAgo(incident.filedAt)}</p>
+                <p className="incident-details-modal-subtitle">Observed {formatTimeAgo(incident.observedAt)}</p>
                 <dl className="incident-details-modal-details">
                     <IncidentDetail
                         iconName="tag"
@@ -72,13 +76,18 @@ function IncidentDetailsModal({ incident, distanceInMeters, onClose }: IncidentD
                     />
                     <IncidentDetail
                         iconName="clock"
-                        label="Filed at"
-                        value={formatDateTime(incident.filedAt)}
+                        label="Observed at"
+                        value={formatDateTime(incident.observedAt)}
+                    />
+                    <IncidentDetail
+                        iconName="user"
+                        label="Claimed by"
+                        value={incident.claimedBy ?? 'Nobody yet'}
                     />
                     <IncidentDetail
                         iconName="pin"
                         label="Coordinates"
-                        value={formatCoordinates(incident)}
+                        value={<CopyableValue text={formatCoordinates(incident)} />}
                     />
                     <IncidentDetail
                         iconName="crosshair"
@@ -86,6 +95,11 @@ function IncidentDetailsModal({ incident, distanceInMeters, onClose }: IncidentD
                         value={formatDistance(distanceInMeters)}
                     />
                 </dl>
+                {canRelease(incident, operatorUsername) && (
+                    <div className="incident-details-modal-actions">
+                        <ResolutionAction label="Release" onConfirm={onRelease} />
+                    </div>
+                )}
             </div>
         </dialog>
     );

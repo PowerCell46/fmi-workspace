@@ -1,0 +1,22 @@
+.copyable-value {
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-bottom: 1px dashed var(--muted);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.copyable-value:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.copyable-value[data-copied='true'] {
+    color: var(--accent);
+    border-bottom-style: solid;
+    border-bottom-color: var(--accent);
+}
