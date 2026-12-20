@@ -18,8 +18,10 @@
     color: var(--muted);
 }
 
-.data-table-heading:last-child {
-    text-align: right;
+.data-table-heading:last-child,
+.data-table-cell:last-child {
+    width: 1%;
+    white-space: nowrap;
 }
 
 .data-table-cell {

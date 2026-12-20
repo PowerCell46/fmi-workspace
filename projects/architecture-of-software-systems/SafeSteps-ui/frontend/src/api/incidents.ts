@@ -23,6 +23,7 @@ export interface Incident {
     problemType: FiledProblemType;
     latitude: number;
     longitude: number;
+    district: string;
     imageUrl: string;
     severityLevel: SeverityLevel;
     resolutionStatus: ResolutionStatus;

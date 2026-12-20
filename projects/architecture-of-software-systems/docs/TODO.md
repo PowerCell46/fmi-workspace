@@ -43,3 +43,6 @@ Field Maintenance Operator — служител от мобилен екип
 exifr library needed on the FE to read the photo's EXIF data
 
 in the architecture: add export service?
+
+за точки 19. 20. и 21. трябва да се опишат ендпойнтите
+ако 10. не е описано и него също

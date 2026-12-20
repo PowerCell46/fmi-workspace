@@ -1,6 +1,8 @@
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { GRAFANA_URL } from '../../api/endpoints';
 import { ROUTES } from '../../routes';
+import Icon from '../Icon/Icon';
 import SecondaryButton from '../SecondaryButton/SecondaryButton';
 import './NavBar.css';
 
@@ -28,6 +30,17 @@ function NavBar() {
                 <NavLink to={ROUTES.incidents} className={buildLinkClassName}>Incidents</NavLink>
                 {user?.role === 'ADMINISTRATOR' && (
                     <NavLink to={ROUTES.userRoles} className={buildLinkClassName}>User roles</NavLink>
+                )}
+                {user?.role === 'ADMINISTRATOR' && (
+                    <a
+                        className="nav-bar-link"
+                        href={GRAFANA_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        System logs
+                        <Icon name="external" className="nav-bar-link-icon" />
+                    </a>
                 )}
             </nav>
             <div className="nav-bar-user">

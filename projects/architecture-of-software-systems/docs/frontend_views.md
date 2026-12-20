@@ -1,10 +1,6 @@
 Internal views:
 
 Admin Only:
-    преглед на всички сигнали
-    manage users and roles view
-    *access levels* (практически, това съвпада с ролите, можем да го опишем в обосновката)
-    system logs view: Grafana + Loki + Alloy; от панела може да има редирект линк към Grafana UI-я
     *AI model config*: runtime сменяне на тежестите на отделните райони
 10.
 

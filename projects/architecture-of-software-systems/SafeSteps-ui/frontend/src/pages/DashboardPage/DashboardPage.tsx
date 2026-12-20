@@ -5,9 +5,11 @@ import { useNow } from '../../hooks/useNow';
 import './DashboardPage.css';
 import FloatingPanel from './FloatingPanel/FloatingPanel';
 import LayerToggle from './LayerToggle/LayerToggle';
+import MapFilterBar from './MapFilterBar/MapFilterBar';
 import MapLegend from './MapLegend/MapLegend';
 import MapStats from './MapStats/MapStats';
 import SafetyMap from './SafetyMap/SafetyMap';
+import { DEFAULT_MAP_FILTERS, matchesFilters, type MapFilters } from './mapFilters';
 import { countSensorsByLevel } from './sensorLevel';
 import { useMapData } from './useMapData';
 
@@ -19,6 +21,8 @@ function DashboardPage() {
     const now = useNow(NOW_REFRESH_MS);
     const [areSensorsVisible, setAreSensorsVisible] = useState(true);
     const [areIncidentsVisible, setAreIncidentsVisible] = useState(true);
+    const [filters, setFilters] = useState<MapFilters>(DEFAULT_MAP_FILTERS);
+    const shownIncidents = openIncidents.filter((incident) => matchesFilters(incident, filters));
 
     useEffect(() => {
         document.title = 'SafeSteps – Map';
@@ -32,14 +36,14 @@ function DashboardPage() {
                 <>
                     <SafetyMap
                         sensors={sensors}
-                        incidents={openIncidents}
+                        incidents={shownIncidents}
                         now={now}
                         areSensorsVisible={areSensorsVisible}
                         areIncidentsVisible={areIncidentsVisible}
                         hasOperatorAccess={user ? isOperatorOrAdmin(user.role) : false}
                     />
                     <div className="dashboard-page-overlay dashboard-page-overlay-top">
-                        <FloatingPanel label="Layers">
+                        <FloatingPanel label="Layers and filters">
                             <h1 className="dashboard-page-title">Live safety map</h1>
                             <div className="dashboard-page-layers">
                                 <LayerToggle
@@ -53,10 +57,17 @@ function DashboardPage() {
                                     onChange={setAreIncidentsVisible}
                                 />
                             </div>
+                            <MapFilterBar
+                                filters={filters}
+                                shownCount={shownIncidents.length}
+                                totalCount={openIncidents.length}
+                                onChange={setFilters}
+                                onReset={() => setFilters(DEFAULT_MAP_FILTERS)}
+                            />
                         </FloatingPanel>
                         <MapStats
                             sensorCounts={countSensorsByLevel(sensors, now)}
-                            openIncidentCount={openIncidents.length}
+                            openIncidentCount={shownIncidents.length}
                         />
                     </div>
                     <div className="dashboard-page-overlay dashboard-page-overlay-bottom">

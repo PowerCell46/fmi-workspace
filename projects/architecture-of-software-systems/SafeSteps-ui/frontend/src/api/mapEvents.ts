@@ -1,8 +1,11 @@
 import type { Incident } from './incidents';
 import { MOCK_SENSORS } from './mockSensors';
-import type { SensorReport } from './sensors';
+import type { Sensor, SensorReport } from './sensors';
 
-const MOCK_REPORT_INTERVAL_MS = 400;
+const MOCK_TICK_MS = 1000;
+
+// Well under the 2 minute offline threshold, so a working sensor never turns gray by itself.
+const MOCK_REPORT_PERIOD_TICKS = 60;
 
 const MOCK_OFFLINE_AGE_MS = 120_000;
 
@@ -32,9 +35,7 @@ function drift(value: number, amount: number): number {
     return value + (Math.random() - 0.5) * amount;
 }
 
-function mockSensorReportedEvent(): SensorReportedEvent | null {
-    const sensor = REPORTING_SENSORS[Math.floor(Math.random() * REPORTING_SENSORS.length)];
-
+function mockSensorReportedEvent(sensor: Sensor): SensorReportedEvent | null {
     if (!sensor.latestReport) {
         return null;
     }
@@ -51,15 +52,23 @@ function mockSensorReportedEvent(): SensorReportedEvent | null {
     };
 }
 
+const SENSORS_PER_TICK = Math.ceil(REPORTING_SENSORS.length / MOCK_REPORT_PERIOD_TICKS);
+
 // Emits mock sensor reports until the server's WebSocket events are wired in. Returns the function that stops it.
 export function subscribeToMapEvents(listener: MapEventListener): () => void {
-    const timerId = window.setInterval(() => {
-        const event = mockSensorReportedEvent();
+    let nextSensorIndex = 0;
 
-        if (event) {
-            listener(event);
+    const timerId = window.setInterval(() => {
+        for (let reported = 0; reported < SENSORS_PER_TICK; reported++) {
+            const event = mockSensorReportedEvent(REPORTING_SENSORS[nextSensorIndex]);
+
+            nextSensorIndex = (nextSensorIndex + 1) % REPORTING_SENSORS.length;
+
+            if (event) {
+                listener(event);
+            }
         }
-    }, MOCK_REPORT_INTERVAL_MS);
+    }, MOCK_TICK_MS);
 
     return () => window.clearInterval(timerId);
 }

@@ -1,0 +1,30 @@
+.map-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line-subtle);
+}
+
+.map-filter-bar-count {
+    color: var(--muted);
+    font-size: 0.8125rem;
+}
+
+.map-filter-bar-reset {
+    padding: 0.125rem 0.5rem;
+    color: var(--accent);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.map-filter-bar-reset:focus-visible {
+    outline: 0.1875rem solid var(--focus);
+    outline-offset: 0.125rem;
+}
