@@ -1,7 +1,7 @@
-import type { SelectOption } from '../../components/SelectField/SelectField';
-import type { FiledProblemType } from '../../api/filedProblems';
+import type { SelectOption } from '../components/SelectField/SelectField';
+import type { FiledProblemType } from '../api/filedProblems';
 
-const LABELS: Record<FiledProblemType, string> = {
+export const PROBLEM_TYPE_LABELS: Record<FiledProblemType, string> = {
     SURFACE_DAMAGE: 'Surface damage',
     SLIPPERY_SURFACE: 'Slippery surface',
     FLOODED_SURFACE: 'Flooded surface',
@@ -12,7 +12,7 @@ const LABELS: Record<FiledProblemType, string> = {
     OTHER: 'Other',
 };
 
-export const PROBLEM_TYPE_OPTIONS: SelectOption[] = Object.entries(LABELS).map(([value, label]) => ({
+export const PROBLEM_TYPE_OPTIONS: SelectOption[] = Object.entries(PROBLEM_TYPE_LABELS).map(([value, label]) => ({
     value,
     label,
 }));

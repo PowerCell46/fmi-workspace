@@ -1,0 +1,44 @@
+.resolution-action-button {
+    min-height: 2.5rem;
+    padding: 0.25rem 0.875rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--accent);
+    background: none;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.resolution-action-button:hover {
+    color: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+.resolution-action-button[data-confirming='true'] {
+    color: var(--accent-ink);
+    background: var(--accent);
+}
+
+.resolution-action-button[data-confirming='true']:hover {
+    background: var(--accent-hover);
+}
+
+.resolution-action-cancel {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    margin-left: 0.5rem;
+    font: inherit;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+}
+
+.resolution-action-cancel:hover {
+    color: var(--ink);
+}

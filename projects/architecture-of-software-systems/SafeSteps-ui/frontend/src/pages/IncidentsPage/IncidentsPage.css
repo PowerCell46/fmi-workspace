@@ -1,0 +1,96 @@
+.incidents-page {
+    /* Shared by the column headings and every row, so the columns line up. */
+    --incident-columns: 3rem minmax(7rem, 2fr) 6.5rem minmax(7rem, 2fr) minmax(4.5rem, 1fr) 4.5rem 9rem;
+
+    width: 100%;
+    max-width: 90rem;
+    padding-inline: 2rem;
+}
+
+.incidents-page-title {
+    margin: 0 0 0.25rem;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.incidents-page-lead {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+}
+
+.incidents-page-message {
+    margin: 0;
+    color: var(--muted);
+}
+
+.incidents-page-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    border-bottom: 1px solid var(--line-subtle);
+}
+
+.incidents-page-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin-bottom: -1px;
+    padding: 0.25rem 0;
+    font: inherit;
+    font-weight: 600;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.incidents-page-tab:hover {
+    color: var(--ink);
+}
+
+.incidents-page-tab[aria-selected='true'] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+}
+
+.incidents-page-tab-count {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.incidents-page-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.incidents-page-list > li + li {
+    border-top: 1px solid var(--line-subtle);
+}
+
+.incidents-page-columns {
+    display: grid;
+    grid-template-columns: var(--incident-columns);
+    gap: 1rem;
+    padding: 0.75rem 1rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.incidents-page-columns > span:nth-last-child(2) {
+    text-align: right;
+}
+
+@media (max-width: 1024px) {
+    .incidents-page-columns {
+        display: none;
+    }
+}

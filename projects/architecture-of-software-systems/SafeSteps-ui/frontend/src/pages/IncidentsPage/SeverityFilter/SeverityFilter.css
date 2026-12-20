@@ -1,0 +1,50 @@
+.severity-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 1rem;
+}
+
+.severity-filter-label {
+    margin-right: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.severity-filter-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.875rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--line-subtle);
+    border-radius: 999rem;
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.severity-filter-chip:hover {
+    color: var(--ink);
+}
+
+.severity-filter-chip[aria-pressed='true'] {
+    color: var(--ink);
+    background: var(--surface-2);
+    border-color: var(--line);
+}
+
+.severity-filter-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--severity-color);
+    border-radius: 50%;
+}

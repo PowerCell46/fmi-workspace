@@ -1,6 +1,6 @@
 # SafeSteps UI mockup
 
-A React + TypeScript mockup of the SafeSteps **Sign in**, **Create account** and **Report a problem** views (plus an empty Dashboard and a navigation bar), backed by a small Spring Boot API that keeps accounts and reports in memory. It shows the design; it is not the real service (no JWT or refresh token, no operator views).
+A React + TypeScript mockup of the SafeSteps **Sign in**, **Create account** and **Report a problem** and operator **Incidents** views (plus an empty Dashboard and a navigation bar), backed by a small Spring Boot API that keeps accounts and reports in memory. It shows the design; it is not the real service (no JWT or refresh token).
 
 ## Run
 
@@ -36,6 +36,12 @@ cd frontend && npm install && npm run dev
 Login and register set an HttpOnly cookie `SAFESTEPS_SESSION` holding a random token that the server keeps in memory (a stand-in for the real JWT); it is not marked `Secure` because the mock runs over plain HTTP.
 
 Errors look like `{message, fieldErrors}`. Username: 3–30 characters of letters, numbers, dot, dash, underscore (case-insensitive unique). Password: 8–128 characters, stored as a BCrypt hash. The same rules are checked in `frontend/src/pages/AuthPage/AuthView/authValidation.ts`.
+
+## Known shortcuts
+
+- **Incidents are mock data.** The server has no GET or PATCH for filed problems, and `FiledProblem` has no `resolutionStatus` there yet. The Incidents page reads `frontend/src/api/mockIncidents.ts`.
+- **Status changes live in browser memory.** `advanceResolutionStatus` in `frontend/src/api/incidents.ts` changes the status in a module-level list: it survives leaving the page, not a reload.
+- **Forward-only is enforced only in the UI.** A real PATCH endpoint must reject skipping a step and going back (NEW → ACKNOWLEDGED → IN_PROGRESS → RESOLVED).
 
 ## Layout
 

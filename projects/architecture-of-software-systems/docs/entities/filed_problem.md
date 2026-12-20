@@ -14,6 +14,10 @@ class FiledProblem {
     private String imageUrl; // The image is stored in an object storage, we don't persist it on the file system or in the database
 
     private OutboxStatus status;
+
+    private SeverityLevel severityLevel;
+
+    private ResolutionStatus resolutionStatus;
 }
 ```
 
@@ -50,5 +54,37 @@ enum FiledProblemType {
     ACCESSIBILITY,
 
     OTHER
+}
+```
+
+---
+### Severity level enumeration
+
+```java
+enum SeverityLevel {
+
+    LOW,
+
+    MEDIUM,
+
+    HIGH,
+
+    EXTRA_HIGH
+}
+```
+
+---
+### ResolutionStatus
+Default value NEW when created, the others are changed by the operator manually.
+
+```java
+enum ResolutionStatus {
+    NEW,
+
+    ACKNOWLEDGED,
+
+    IN_PROGRESS,
+
+    RESOLVED
 }
 ```

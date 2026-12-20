@@ -10,7 +10,7 @@ import TextField from '../../../components/TextField/TextField';
 import { toDateTimeLocalValue } from '../../../utils/dateTime';
 import { GeolocationError, requestDevicePosition } from '../../../utils/geolocation';
 import { readPhotoMetadata, type PhotoMetadata } from '../../../utils/photoMetadata';
-import { PROBLEM_TYPE_OPTIONS } from '../problemTypes';
+import { PROBLEM_TYPE_OPTIONS } from '../../../utils/problemTypes';
 import {
     ACCEPTED_IMAGE_TYPES,
     IMAGE_HINT,

@@ -30,6 +30,12 @@
     --error: #ff9a90;
     --focus: #ffd866;
 
+    --severity-extra-high: #e5675c;
+    --severity-high: #e0a060;
+    --severity-medium: #cdb96c;
+    --severity-low: #7fb596;
+    --line-subtle: rgba(94, 138, 110, 0.3);
+
     --radius-card: 1rem;
     --radius-control: 0.625rem;
     --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -91,4 +97,20 @@ button:focus-visible {
     input:focus {
         outline-color: Highlight;
     }
+}
+
+[data-severity='EXTRA_HIGH'] {
+    --severity-color: var(--severity-extra-high);
+}
+
+[data-severity='HIGH'] {
+    --severity-color: var(--severity-high);
+}
+
+[data-severity='MEDIUM'] {
+    --severity-color: var(--severity-medium);
+}
+
+[data-severity='LOW'] {
+    --severity-color: var(--severity-low);
 }

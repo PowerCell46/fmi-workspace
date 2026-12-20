@@ -4,6 +4,7 @@ import RequireAuth from './components/RequireAuth/RequireAuth';
 import { AuthProvider } from './contexts/AuthContext';
 import AuthPage from './pages/AuthPage/AuthPage';
 import DashboardPage from './pages/DashboardPage/DashboardPage';
+import IncidentsPage from './pages/IncidentsPage/IncidentsPage';
 import ReportProblemPage from './pages/ReportProblemPage/ReportProblemPage';
 import { ROUTES } from './routes';
 
@@ -17,6 +18,7 @@ function App() {
                         <Route element={<AppLayout />}>
                             <Route path={ROUTES.dashboard} element={<DashboardPage />} />
                             <Route path={ROUTES.reportProblem} element={<ReportProblemPage />} />
+                            <Route path={ROUTES.incidents} element={<IncidentsPage />} />
                         </Route>
                     </Route>
                 </Routes>

@@ -25,6 +25,7 @@ function NavBar() {
             <nav className="nav-bar-links" aria-label="Main">
                 <NavLink to={ROUTES.dashboard} end className={buildLinkClassName}>Dashboard</NavLink>
                 <NavLink to={ROUTES.reportProblem} className={buildLinkClassName}>Report a problem</NavLink>
+                <NavLink to={ROUTES.incidents} className={buildLinkClassName}>Incidents</NavLink>
             </nav>
             <div className="nav-bar-user">
                 <span className="nav-bar-username">{user?.username}</span>
