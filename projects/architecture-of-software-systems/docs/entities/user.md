@@ -1,4 +1,5 @@
 ### User entity
+- Many to one relationship betweem a User and a Role.
 
 ```java
 class User {

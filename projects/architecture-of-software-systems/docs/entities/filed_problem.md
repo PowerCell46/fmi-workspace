@@ -6,7 +6,7 @@ class FiledProblem {
 
     private Instant createdAt;
 
-    private Long versionNumber;
+    private Integer versionNumber; // use in the where clause when making update to a row + increment on change
 
     private Instant observedAt;
 
@@ -66,6 +66,7 @@ enum FiledProblemType {
 
 ---
 ### Severity level enumeration
+Determined by the AI module
 
 ```java
 enum SeverityLevel {

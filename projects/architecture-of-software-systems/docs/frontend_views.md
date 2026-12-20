@@ -1,24 +1,3 @@
-7.
-Register view:
-- users wants to join our system
-
-Login view:
-- user is logged out and wants to authenticate
-
----
-8.
-File problem view:
-- address/gps coordinates (either manually entered or directly taken from the device position)
-    Можем да обясним, че няма нужда да се *попълва* адрес, ако устройството може директно да вземе локацията
-- type (dropdown of options)
-- picture/image
-- timestmap (either manually entered or ask the user to fill a previous one)
-    **Въпросът тук е дали има логика да позволяваме на потребителя да създава записи в миналото - примерно потребител вижда паднало дърво, снима го и иска след 40-50 минути да го публикува в системата** Практически дори да е така, можем от метаданните на изображението да вземем датата и часа на снимката, което обезмисля това потребителя да се занимава с това. Това прави попълването възможно най-безболезнено, което би помогнало повече хора да интерактват със системата.
-Потребителя да попълва само тип от дропдаун и да прикачи снимка
-Идеята да не позволяваш да попълва е първо, че ще е по-бързо и по-лесно (better UX) и второ надали повечето потребители ще си променят/edot-ват метаданните на снимките, но е вероятно да попълнят грешни/невалидни адрес и дата и час случайно или наро
-
-exifr library needed on the FE to read the photo's EXIF data
----
 Internal views:
 
 Admin Only:
