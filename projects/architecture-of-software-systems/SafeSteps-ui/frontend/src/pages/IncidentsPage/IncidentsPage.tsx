@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Incident, ResolutionStatus } from '../../api/incidents';
 import { distanceInMeters } from '../../utils/distance';
 import type { DevicePosition } from '../../utils/geolocation';
+import IncidentDetailsModal from './IncidentDetailsModal/IncidentDetailsModal';
 import IncidentRow from './IncidentRow/IncidentRow';
 import { RESOLUTION_STATUS_LABELS, RESOLUTION_STATUSES } from './resolutionStatus';
 import { matchesSeverityFilter, SEVERITY_LEVELS, type SeverityFilterOption } from './severity';
@@ -32,6 +33,7 @@ function IncidentsPage() {
     const location = useOperatorLocation();
     const [activeResolutionStatus, setActiveResolutionStatus] = useState<ResolutionStatus>(RESOLUTION_STATUSES[0]);
     const [severityFilter, setSeverityFilter] = useState<SeverityFilterOption>('ALL');
+    const [openedEntry, setOpenedEntry] = useState<IncidentWithDistance | null>(null);
 
     useEffect(() => {
         document.title = 'SafeSteps – Incidents';
@@ -104,6 +106,7 @@ function IncidentsPage() {
                                     <IncidentRow
                                         incident={entry.incident}
                                         distanceInMeters={entry.distanceInMeters}
+                                        onOpen={() => setOpenedEntry(entry)}
                                         onAdvance={() => advanceIncident(entry.incident.id)}
                                     />
                                 </li>
@@ -112,6 +115,13 @@ function IncidentsPage() {
                         </>
                     )}
             </div>
+            {openedEntry && (
+                <IncidentDetailsModal
+                    incident={openedEntry.incident}
+                    distanceInMeters={openedEntry.distanceInMeters}
+                    onClose={() => setOpenedEntry(null)}
+                />
+            )}
         </section>
     );
 }

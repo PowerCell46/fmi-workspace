@@ -35,6 +35,7 @@
     --severity-medium: #cdb96c;
     --severity-low: #7fb596;
     --line-subtle: rgba(94, 138, 110, 0.3);
+    --backdrop: rgba(5, 15, 9, 0.75);
 
     --radius-card: 1rem;
     --radius-control: 0.625rem;

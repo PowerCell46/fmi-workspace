@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export type IconName = 'user' | 'lock' | 'eye' | 'eye-off' | 'alert' | 'dot' | 'check' | 'arrow' | 'pin' | 'clock' | 'tag' | 'chevron' | 'camera' | 'crosshair';
+export type IconName = 'user' | 'lock' | 'eye' | 'eye-off' | 'alert' | 'dot' | 'check' | 'arrow' | 'pin' | 'clock' | 'tag' | 'chevron' | 'camera' | 'crosshair' | 'close';
 
 interface IconProps {
     name: IconName;
@@ -87,6 +87,7 @@ const ICON_SHAPES: Record<IconName, ReactNode> = {
             <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" {...STROKE} strokeWidth="1.8" />
         </>
     ),
+    close: <path d="M6 6l12 12M18 6L6 18" {...STROKE} strokeWidth="2.2" />,
     arrow: <path d="M5 12h14M13 6l6 6-6 6" {...STROKE} strokeWidth="2.2" />,
 };
 

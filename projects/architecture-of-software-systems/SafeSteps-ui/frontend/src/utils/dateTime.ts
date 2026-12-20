@@ -33,3 +33,10 @@ export function formatTimeAgo(date: Date): string {
 
     return `${Math.floor(hours / HOURS_PER_DAY)} d ago`;
 }
+
+export function formatDateTime(date: Date): string {
+    return new Intl.DateTimeFormat(undefined, {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+    }).format(date);
+}

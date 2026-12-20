@@ -15,4 +15,4 @@ Mock photos for the Incidents page, from Wikimedia Commons.
 | shattered-bus-shelter.jpg | Middle river exports, "Shattered glass pane at Reisterstown Metro station bus shelter, Baltimore MD" | CC0 |
 | car-on-sidewalk.jpg | Herzi Pinki, "Car on sidewalk, Kenyongasse, Vienna" | CC BY-SA 4.0 |
 
-Each file is the 480 px thumbnail from its Commons page (search the title on commons.wikimedia.org).
+Each file is a scaled copy (longest side 1000 px) from its Commons page (search the title on commons.wikimedia.org).
