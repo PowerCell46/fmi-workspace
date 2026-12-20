@@ -34,6 +34,13 @@
     --severity-high: #e0a060;
     --severity-medium: #cdb96c;
     --severity-low: #7fb596;
+    --level-safe: var(--severity-low);
+    --level-warning: var(--severity-medium);
+    --level-danger: var(--severity-extra-high);
+    --level-offline: #8a948d;
+    --panel-bg: rgba(9, 26, 17, 0.82);
+    --panel-edge: rgba(134, 239, 172, 0.22);
+    --panel-shadow: rgba(0, 0, 0, 0.45);
     --line-subtle: rgba(94, 138, 110, 0.3);
     --backdrop: rgba(5, 15, 9, 0.75);
 
@@ -130,4 +137,20 @@ button:focus-visible {
 
 [data-role='CITIZEN'] {
     --role-color: var(--severity-low);
+}
+
+[data-level='SAFE'] {
+    --pin-color: var(--level-safe);
+}
+
+[data-level='WARNING'] {
+    --pin-color: var(--level-warning);
+}
+
+[data-level='DANGER'] {
+    --pin-color: var(--level-danger);
+}
+
+[data-level='OFFLINE'] {
+    --pin-color: var(--level-offline);
 }

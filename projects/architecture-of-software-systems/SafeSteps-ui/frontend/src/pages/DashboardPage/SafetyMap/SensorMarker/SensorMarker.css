@@ -1,0 +1,40 @@
+.sensor-marker-popup {
+    min-width: 12rem;
+}
+
+.sensor-marker-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.sensor-marker-level {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--pin-color);
+}
+
+.sensor-marker-readings {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem 1rem;
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+}
+
+.sensor-marker-readings dt {
+    color: var(--muted);
+}
+
+.sensor-marker-readings dd {
+    margin: 0;
+    font-weight: 700;
+    text-align: right;
+}
+
+.sensor-marker-age {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--muted);
+}

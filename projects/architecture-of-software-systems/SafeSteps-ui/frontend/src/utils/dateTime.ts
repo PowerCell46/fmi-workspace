@@ -40,3 +40,17 @@ export function formatDateTime(date: Date): string {
         timeStyle: 'short',
     }).format(date);
 }
+
+const MS_PER_SECOND = 1000;
+
+const SECONDS_PER_MINUTE = 60;
+
+export function formatReportAge(date: Date, now: number): string {
+    const seconds = Math.max(0, Math.round((now - date.getTime()) / MS_PER_SECOND));
+
+    if (seconds < SECONDS_PER_MINUTE) {
+        return `${seconds} s ago`;
+    }
+
+    return formatTimeAgo(date);
+}
