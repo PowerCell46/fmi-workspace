@@ -1,0 +1,42 @@
+.user-roles-page {
+    width: 100%;
+    max-width: 56rem;
+}
+
+.user-roles-page-title {
+    margin: 0 0 0.25rem;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.user-roles-page-lead {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+}
+
+.user-roles-page-card {
+    padding: 1.5rem 1.5rem 1rem;
+    background: color-mix(in srgb, var(--surface-2) 40%, transparent);
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-card);
+    backdrop-filter: blur(0.75rem);
+    -webkit-backdrop-filter: blur(0.75rem);
+}
+
+.user-roles-page-filters {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.user-roles-page-error {
+    margin: 0 0 1rem;
+    color: var(--error);
+}
+
+@media (max-width: 600px) {
+    .user-roles-page-card {
+        padding: 1rem 0.75rem 0.75rem;
+    }
+}

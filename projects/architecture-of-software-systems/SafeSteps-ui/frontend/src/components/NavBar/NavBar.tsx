@@ -26,6 +26,9 @@ function NavBar() {
                 <NavLink to={ROUTES.dashboard} end className={buildLinkClassName}>Dashboard</NavLink>
                 <NavLink to={ROUTES.reportProblem} className={buildLinkClassName}>Report a problem</NavLink>
                 <NavLink to={ROUTES.incidents} className={buildLinkClassName}>Incidents</NavLink>
+                {user?.role === 'ADMINISTRATOR' && (
+                    <NavLink to={ROUTES.userRoles} className={buildLinkClassName}>User roles</NavLink>
+                )}
             </nav>
             <div className="nav-bar-user">
                 <span className="nav-bar-username">{user?.username}</span>

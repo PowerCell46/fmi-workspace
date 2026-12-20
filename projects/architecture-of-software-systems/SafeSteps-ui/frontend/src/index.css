@@ -115,3 +115,19 @@ button:focus-visible {
 [data-severity='LOW'] {
     --severity-color: var(--severity-low);
 }
+
+[data-role='ADMINISTRATOR'] {
+    --role-color: var(--accent);
+}
+
+[data-role='SUPPORT_OPERATOR'] {
+    --role-color: var(--severity-high);
+}
+
+[data-role='DATA_ANALYZER'] {
+    --role-color: var(--severity-medium);
+}
+
+[data-role='CITIZEN'] {
+    --role-color: var(--severity-low);
+}

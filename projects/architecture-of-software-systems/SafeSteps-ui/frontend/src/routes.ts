@@ -3,4 +3,5 @@ export const ROUTES = {
     dashboard: '/',
     reportProblem: '/report-problem',
     incidents: '/incidents',
+    userRoles: '/user-roles',
 } as const;

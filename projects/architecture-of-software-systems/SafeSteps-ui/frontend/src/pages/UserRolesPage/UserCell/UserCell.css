@@ -1,0 +1,37 @@
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+}
+
+.user-cell-avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--role-color);
+    background: color-mix(in srgb, var(--role-color) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--role-color) 45%, transparent);
+    border-radius: 50%;
+    transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+.user-cell-name {
+    min-width: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.user-cell-you {
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--line-subtle);
+    border-radius: 999rem;
+}
