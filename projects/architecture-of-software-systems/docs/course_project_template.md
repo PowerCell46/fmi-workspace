@@ -30,7 +30,12 @@
 
 | Термин / абревиатура | Определение |
 | --- | --- |
-| | |
+| Kafka Topic | Логически канал за събития |
+| Producer | Компонент, публикуващ събития |
+| Consumer | Компонент, обработващ събития |
+
+
+
 
 ## 2. Декомпозиция на модулите
 
@@ -102,10 +107,10 @@ API Gateway-а е основна входна точка за всички за�
 
 | Компонент | Основна отговорност |
 |---|---|
-| Authentication | Верификация на идентичност и предоставяне на token. |
-| Account Management | Регистрация, обновяване и изтриване. |
-| Authorization Management | Управление на роли и контрол на достъпа. |
-| User Repository | Записване на потребителски данни. |
+| **Authentication** | Верификация на идентичност и предоставяне на token. |
+| **Account Management** | Регистрация, обновяване и изтриване. |
+| **Authorization Management** | Управление на роли и контрол на достъпа. |
+| **User Repository** | Записване на потребителски данни. |
 
 ### Filed Problems Service
 Декомпозицията на този модул включва основните функционални компонента, а не всеки структурен елемент. Той приема сигнали за проблем, персистира данните и асинхронно публикува събитието към message broker.
@@ -141,6 +146,24 @@ API Gateway-а е основна входна точка за всички за�
 | **API Controller** | Приема HTTP заявки от API Gateway и връща отговори. |
 | **Resolver** | Координира извличането, филтрирането и агрегирането на необходимите данни. |
 | **Service Interface** | Капсулира комуникацията с вътрешните услуги и техните интерфейси. |
+
+### Messager Broker - Kafka
+Системата използва инфраструктурен компонент Kafka, който е организиран за асинхронна комуникация чрез публикуване и консумиране topic за всяка услуга.
+
+| Логически Компонент | Основна отговорност |
+|---|---|
+| **Sensor Topic** | Основен поток от измерванияи сензорни събития. |
+| **Incident Topic** |	Приоритизирани и обработени проблеми в инциденти от ИИ модула. |
+| **Filed Problems Topic** | Създадени, обновени и решени проблеми. |
+
+### AI Module
+
+| Компонент | Основна отговорност |
+|---|---|
+| **Model Training Service** | Основна услуга за обучаване на ИИ модели - работи с натрупани, предварително обработени исторически данни от базата. |
+| **Route Severity Layer** | Определя, класифицира и оценява сензорните измервания и данни. |
+| **Problem Prioritization Layer** | Класифицира и приоритизира входираните проблеми, подготвяйки ги за операторите. |
+| **Consumer** | Частичен консуматор и разпределител вътре в ИИ модула на събития от брокера. |
 
 ### Incident Service
 
@@ -216,7 +239,7 @@ class SensorReport {
 
     private BigDecimal humidity;
 
-    private BigDecimal slippernessDegree; // slippernessLevel
+    private BigDecimal slippernessDegree;
 
     private OutboxStatus status;
 }
@@ -296,7 +319,7 @@ class Sensor {
       "reportingOffsetSeconds": 12,
       "status": "ACTIVE"
     }
-  ``
+  ```
 
 #### 2.3.2. Filed Problem Service
 
@@ -321,7 +344,7 @@ class Sensor {
 ```java
 class FiledProblem {
 
-    private Instant filedAt; // It could be renamed
+    private Instant filedAt;
 
     private User user;
 
@@ -329,7 +352,7 @@ class FiledProblem {
 
     private FiledProblemType problemType;
 
-    private String imageUrl; // The image is stored in an object storage, we don't persist it on the file system or in the database
+    private String imageUrl;
 
     private OutboxStatus status;
 }
@@ -405,7 +428,6 @@ enum FiledProblemType {
   - Пример за употреба:
 
 
-
 #### 2.3.3. Messager Broker - Kafka
 
 ##### Предназначение на модула
@@ -418,6 +440,17 @@ Message broker ще стои между следните компоненти:
 - Filed problems service -> приоритизацията от ИИ модула
 
 Използването на Kafka позволява намаляване на зависимостите между модулите, хоризонтална мащабируемост, надеждна доставка на събития и обработка на големи обеми от данни.
+
+Примерни събития, които се публикуват и консумират:
+
+| Topic | Събития | Producer | Consumers |
+|---|---|---|---|
+| `sensor.lifecycle` | SensorRegistered, SensorDeactivated | Sensor Service | Interactive Map Service |
+| `sensor.readings` | SensorReadingReceived | Sensor Service | AI Module, Analytics Service, Interactive Map Service |
+| `problem.lifecycle` | ProblemCreated, ProblemUpdated, ProblemResolved | Filed Problem Service | AI Module, Interactive Map Service, Analytics Service |
+| `incident.prioritization` | IncidentPrioritized | AI Module | Incident Service, Notification Service |
+| `route.assessment` | RouteAssessmentCompleted | AI Module | Interactive Map Service |
+| `*.readings.dlt` | Неуспешно обработени измервания | Съответният consumer | Механизъм за възстановяване |
 
 ##### Описание на интерфейсите на модула
 <!-- TODO -->
@@ -436,8 +469,6 @@ Message broker ще стои между следните компоненти:
   - Грешки и изключения:
   - Зависимости от други елементи:
   - Пример за употреба:
-
-
 
 
 #### 2.3.4. Public API Service
@@ -484,8 +515,6 @@ Message broker ще стои между следните компоненти:
   - Пример за употреба:
 
 
-
-
 #### 2.3.5. AI Модул
 
 ##### Предназначение на модула
@@ -523,6 +552,8 @@ AI service консумира от message queue events и рутира към �
   - Грешки и изключения:
   - Зависимости от други елементи:
   - Пример за употреба:
+
+
 
 
 
@@ -564,6 +595,13 @@ AI service консумира от message queue events и рутира към �
 <!-- Тактиките за изискванията (качествени и функционални). Да се реферира към лекцията (конкретна тактика). -->
 <!-- От заданието -> цитараме изискването -> даваме обосновка за конкретното изискване. Как е реализирано изискване 1? (и така по всички изисвания). Къде в архитектурата са реализирани -->
 <!--ВАЖНО -->
+
+Архитекруни принципи, които се спазват при ИИ модула:
+- Separation of Concerns — отделяне на комуникационната от бизнес логиката.
+- High Cohesion — групиране на компоненти със сходни отговорности.
+- Loose Coupling — AI алгоритмите не зависят пряко от Kafka.
+- Independent Scalability — независимо скалиране на различните видове обработка.
+- Fault Isolation — възможност за изолиране на отказите чрез независими обработващи процеси.
 
 ### 4.1. [Идентификатор и наименование на изискването]
 
